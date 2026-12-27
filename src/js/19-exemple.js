@@ -2,6 +2,8 @@
 
 // Les prix viennent des cours du jour choisi : l'exemple reste juste si l'on refait les données
 $('exemple').onclick = () => {
+  // L'exemple remplace la liste entière : jamais si des opérations existent, même dans l'autre bourse
+  if (operations.length) return;
   const ligne = (d, s, t, q, n = '', prixAvantDivision = 1) => ({
     d,
     s,

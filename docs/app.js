@@ -2367,6 +2367,8 @@ function afficherPortefeuille() {
       ? 'Entre tes achats et ventes d’actions du S&P 500 en dollars. L’app calcule tes gains en dirhams, en dollars ou en euros, et les compare au S&P 500.'
       : 'Ajoute tes achats et tes ventes. L’app calcule tes gains, tes dividendes, ton risque, et compare avec le MASI depuis ton premier achat.';
   $('rempty').hidden = !e;
+  // La vue d'une bourse peut être vide alors que l'autre contient de vraies opérations
+  $('exemple').hidden = operations.length > 0;
   $('rfull').hidden = e;
   document.documentElement.classList.toggle('rvide', e);
   if (e) return;
@@ -6456,6 +6458,8 @@ demarrer();
 
 // Les prix viennent des cours du jour choisi : l'exemple reste juste si l'on refait les données
 $('exemple').onclick = () => {
+  // L'exemple remplace la liste entière : jamais si des opérations existent, même dans l'autre bourse
+  if (operations.length) return;
   const ligne = (d, s, t, q, n = '', prixAvantDivision = 1) => ({
     d,
     s,
@@ -7367,12 +7371,16 @@ const REPONSES = {
     const p = f.positions,
       trois = p.slice(0, 3).reduce((a, x) => a + x.poids_pct, 0),
       // Nombre de lignes de même taille qui donnerait la même concentration (inverse de l'indice Herfindahl)
-      equivalent = 1 / p.reduce((a, x) => a + (x.poids_pct / 100) ** 2, 0);
+      // On compare les actions entre elles : l'argent pas encore investi ne diversifie pas
+      investi = p.reduce((a, x) => a + x.valeur, 0),
+      equivalent = investi ? 1 / p.reduce((a, x) => a + (x.valeur / investi) ** 2, 0) : p.length;
     return {
       t: aLaLigne([
-        `Tu as **${pluriel(p.length, 'société')}**. Comme les poids sont inégaux, cela équivaut à environ **${virgule(equivalent)} positions de même taille**.`,
+        `Tu as **${pluriel(p.length, 'société')}**.${p.length > 1 ? ` Selon leurs poids, cela équivaut à environ **${virgule(equivalent)} positions de même taille**.` : ''}`,
         ...p.slice(0, 6).map((x) => `- ${x.nom} : ${pourcent(x.poids_pct)}`),
         p.length > 3 && `Les trois premières pèsent ${pourcent(trois)}.`,
+        f.argent_disponible > 0 &&
+          `Ces poids comptent aussi ton argent pas encore investi : ${formatEntier(f.argent_disponible)} ${f.devise}.`,
         equivalent < 5
           ? 'C’est **concentré** : une mauvaise nouvelle sur une seule société se verrait beaucoup.'
           : equivalent < 12
@@ -7998,7 +8006,20 @@ const chargerModele = () =>
 const SEUIL_SUR = 0.4,
   SEUIL_REPONSE = 0.15;
 // Une personne en détresse passe avant tout le reste, et sans passer par le modèle
-const DETRESSE = /suicid|me tuer|en finir|envie de mourir|plus envie de vivre|me faire du mal/;
+// Mieux vaut répondre une fois de trop que d'ignorer quelqu'un : les tournures sont volontairement larges
+const DETRESSE = new RegExp(
+  [
+    'suicid|me tuer|en finir|me faire du mal',
+    // « je veux mourir », « jveux mourir », « envie de mourir »
+    '(?:veu[xt]?|voudrais|aimerais|envie?|vais|prefere|pense a) (?:\\S+ ){0,2}mourir',
+    // « je veux plus vivre », « plus envie de vivre », mais pas « vivre de mes dividendes »
+    '(?:veu[xt]?|envie?) (?:plus|pas) (?:de )?vivre(?! de )',
+    '(?:plus|pas|aucune) (?:la |le |de |d.)?(?:envie?|force|gout|raison) de vivre(?! de )',
+    'marre de (?:la vie|vivre)|(?:mieux|etre|serais) morte?s?\\b',
+    'me pendre\\b|me noyer|me supprimer|me jeter (?:sous|d)|me foutre en l.air|les veines',
+    'fin a (?:mes jours|ma vie)',
+  ].join('|'),
+);
 // « C'est quoi le PER ? » : si la question se résume au nom d'une notion, pas besoin du modèle
 const MOTS_VIDES = new Set(
   'c est quoi qu ce que veut dire explique expliquer moi definition definir le la les l un une d de du des en bourse svp a sert comment calculer calcule on ca'.split(

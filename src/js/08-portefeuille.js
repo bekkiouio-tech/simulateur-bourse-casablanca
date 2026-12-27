@@ -357,6 +357,8 @@ function afficherPortefeuille() {
       ? 'Entre tes achats et ventes d’actions du S&P 500 en dollars. L’app calcule tes gains en dirhams, en dollars ou en euros, et les compare au S&P 500.'
       : 'Ajoute tes achats et tes ventes. L’app calcule tes gains, tes dividendes, ton risque, et compare avec le MASI depuis ton premier achat.';
   $('rempty').hidden = !e;
+  // La vue d'une bourse peut être vide alors que l'autre contient de vraies opérations
+  $('exemple').hidden = operations.length > 0;
   $('rfull').hidden = e;
   document.documentElement.classList.toggle('rvide', e);
   if (e) return;
