@@ -22,6 +22,7 @@ function marche({ prix, prixB, dividendes = '' } = {}) {
     return {
       chargerDonnees, nouvellePartie, construireFutur, rejouerOrdres, mesurerRisque, pertesExtremes,
       convertirOperation, calculerPortefeuille, generateurNormal, echapper, montantSigne,
+      formatEntier, formatPourcent, set usa(x) { estUSA = x; },
       get cours() { return cours; }, get jours() { return joursReels; },
       get n() { return nbReelles; }, get indice() { return indiceMarche; },
       set partie(p) { partie = p; }, get partie() { return partie; },
@@ -124,6 +125,60 @@ test('une division d’actions convertit les opérations plus anciennes', () => 
   // Un prix déjà ajusté n'est pas converti une deuxième fois
   const ajuste = app.convertirOperation({ d: jours[10], s: 'A', t: 'AAA', q: 30, p: 100, f: 0 });
   assert.deepEqual([ajuste.q, ajuste.p], [30, 100]);
+});
+
+test('le même jour, un achat saisi après la vente passe avant elle', () => {
+  const { app, jours } = marche({ prix: () => 100 });
+  const r = calculer(app, [
+    { d: jours[10], s: 'V', t: 'AAA', q: 5, p: 110, f: 0 },
+    { d: jours[10], s: 'A', t: 'AAA', q: 5, p: 100, f: 0 },
+  ]);
+  assert.equal(r.h.AAA, undefined);
+  assert.equal(r.W.length, 0);
+  proche(r.rea, 50); // 5 × (110 − 100)
+});
+
+test('le même jour, vendre puis racheter garde l’ordre de saisie', () => {
+  const { app, jours } = marche({ prix: () => 100 });
+  const r = calculer(app, [
+    { d: jours[10], s: 'A', t: 'AAA', q: 10, p: 100, f: 0 },
+    { d: jours[20], s: 'V', t: 'AAA', q: 10, p: 110, f: 0 },
+    { d: jours[20], s: 'A', t: 'AAA', q: 10, p: 112, f: 0 },
+  ]);
+  proche(r.rea, 100); // 10 × (110 − 100) : le rachat à 112 ne change pas ce gain
+  proche(r.h.AAA.c, 1120);
+});
+
+test('une vente sans aucun achat reste signalée', () => {
+  const { app, jours } = marche({ prix: () => 100 });
+  const r = calculer(app, [
+    { d: jours[10], s: 'V', t: 'AAA', q: 5, p: 100, f: 0 },
+    { d: jours[11], s: 'A', t: 'AAA', q: 5, p: 100, f: 0 },
+  ]);
+  assert.equal(r.W.length, 1);
+  assert.equal(r.h.AAA.q, 5);
+});
+
+test('aux USA, un prix saisi en double n’est pas pris pour une division', () => {
+  const { app, jours } = marche({ prix: () => 100 });
+  app.usa = true;
+  const o = app.convertirOperation({ d: jours[10], s: 'A', t: 'AAA', q: 5, p: 200, f: 0 });
+  assert.deepEqual([o.q, o.p, o.sp], [5, 200, false]);
+  const r = app.calculerPortefeuille([{ ...o, m: 'us', i: 0 }], { us: app.indice }, ['us']);
+  assert.match(r.W[0], /loin du cours/);
+  // Une division connue reste convertie
+  app.divisions = { AAA: [jours[50], 2] };
+  const c = app.convertirOperation({ d: jours[10], s: 'A', t: 'AAA', q: 5, p: 200, f: 0 });
+  assert.deepEqual([c.q, c.p], [10, 100]);
+});
+
+test('une perte de quelques centimes ne s’affiche pas « −0 »', () => {
+  const { app } = marche();
+  assert.equal(app.montantSigne(-0.3), '+0 DH');
+  assert.equal(app.montantSigne(-0.6), '−1 DH');
+  assert.equal(app.formatEntier(-0.3), '0');
+  assert.match(app.formatPourcent(-0.00001), /^\+0,00/);
+  assert.match(app.formatPourcent(-0.0123), /^−1,23/);
 });
 
 test('la comparaison place la même somme dans l’indice', () => {

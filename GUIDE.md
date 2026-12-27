@@ -27,7 +27,7 @@ Pour chaque séance, elle fait dans l'ordre :
 
 **Exemple de coût moyen.** 10 actions à 100 DH avec 10 DH de frais, puis 30 à 104 DH avec 20 DH de frais : (1 010 + 3 140) ÷ 40 = **103,75 DH** par action. Le premier test vérifie exactement ce cas.
 
-**Division d'actions.** Si une action est divisée par 10, 2 actions achetées 3 000 DH deviennent 20 actions à 300 DH. `convertirOperation()` compare le prix saisi au cours corrigé pour savoir si la conversion est nécessaire.
+**Division d'actions.** Si une action est divisée par 10, 2 actions achetées 3 000 DH deviennent 20 actions à 300 DH. `convertirOperation()` compare le prix saisi au cours corrigé pour savoir si la conversion est nécessaire. Seules les divisions connues de l'app sont converties : un prix étrange n'est jamais corrigé, l'app demande de le vérifier.
 
 ## 3. Le risque (`03-simulation.js`)
 

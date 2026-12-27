@@ -18,6 +18,7 @@ const app = new Function(
   ${js('15-lecture-photo.js')}${js('20-lecons.js')}${js('21-modele.js')}${js('22-reponses.js')}
   chargerDonnees(...arguments[2]);
   return { lireTexteOperations, trouverDate, lecturesPossibles, classer, lireModele, masquerSocietes, LECONS, PARCOURS, coursDe, DETRESSE, REPONSES, sansAccents, repondre,
+    lireNombre, lireTableau, nombreExcel, lireQuantite,
     prix: (t, d) => cours[seanceApres(d)][indexSociete[t]] };`,
 )(
   {},
@@ -137,15 +138,105 @@ test('« Voir un exemple » ne remplace jamais de vraies opérations', () => {
   const cliquer = (avant) =>
     new Function(
       'operations',
+      'assert',
       `const bouton = {}, $ = () => bouton, cours = [[100, 100, 100, 100, 100]], seanceApres = () => 0,
-        indexSociete = { ARG: 0, OUR: 1, PHA: 2, PRT: 3, SUC: 4 };
+        // Ici, la simulation est sur USA : les cours marocains ne sont lus qu'avec dansMarche('ma')
+        dansMarche = (m, f) => {
+          assert.equal(m, 'ma');
+          indexSociete = { ARG: 0, OUR: 1, PHA: 2, PRT: 3, SUC: 4 };
+          return f();
+        },
+        afficherChoixMarche = () => {};
+      let marchePortefeuille = 'us', indexSociete = {};
       let sauvegardes = 0;
       const garderOperations = () => sauvegardes++;
       ${js('19-exemple.js')}
       bouton.onclick();
-      return { operations, sauvegardes };`,
-    )(avant);
+      return { operations, sauvegardes, marchePortefeuille };`,
+    )(avant, assert);
   const vraies = [{ d: '2025-03-12', s: 'A', t: 'PHA', q: 7, p: 270, f: 0 }];
-  assert.deepEqual(cliquer(vraies), { operations: vraies, sauvegardes: 0 });
-  assert.equal(cliquer([]).operations.length, 6);
+  assert.deepEqual(cliquer(vraies), {
+    operations: vraies,
+    sauvegardes: 0,
+    marchePortefeuille: 'us',
+  });
+  const r = cliquer([]);
+  assert.equal(r.operations.length, 6);
+  assert.ok(r.operations.every((o) => o.p > 0));
+  assert.equal(r.marchePortefeuille, 'ma');
+});
+
+test('les milliers et les décimales sont bien séparés', () => {
+  for (const [x, attendu] of [
+    ['1.234', 1234],
+    ['1,234,567', 1234567],
+    ['1.234.567', 1234567],
+    ['1.234,50', 1234.5],
+    ['1,234.50', 1234.5],
+    ['1 234,50', 1234.5],
+    ['420,85', 420.85],
+    ['420.85', 420.85],
+    ['1,234', 1.234],
+    ['0.125', 0.125],
+    ['-5', -5],
+  ])
+    assert.equal(app.lireNombre(x), attendu, x);
+  assert.equal(app.lireNombre('322.125', true), 322.125);
+  assert.equal(app.lireNombre('1,234', true), 1234);
+  // Une cellule d'Excel contient déjà un vrai nombre
+  for (const v of [322.125, 1234, 0.5, 12.3456]) assert.equal(app.lireNombre(app.nombreExcel(v)), v);
+});
+
+const tableau = (t) => app.lireTableau(t).map((x) => [x.o.s, x.o.t, x.o.d, x.o.q, x.o.p, x.o.f]);
+
+test('une souscription est un achat, une vente reste une vente', () => {
+  const sens = (s) => tableau(`Date;Sens;Société;Quantité;Prix\n05/01/2026;${s};ARG;10;320`)[0][0];
+  for (const s of ['Souscription', 'Achat', 'Buy', 'A']) assert.equal(sens(s), 'A', s);
+  for (const s of ['Vente', 'V', 'Sell', 'Sold', 'S', 'Cession']) assert.equal(sens(s), 'V', s);
+});
+
+test('un CSV à virgules se lit, guillemets compris', () => {
+  assert.deepEqual(
+    tableau(
+      'Date,Sens,Société,Quantité,Prix,Frais\n2026-01-05,Achat,Banque Argane,10,322.76,31.95\n' +
+        '2026-01-06,Vente,"Banque Argane","1,000","322,76",',
+    ),
+    [
+      ['A', 'ARG', '2026-01-05', 10, 322.76, 31.95],
+      ['V', 'ARG', '2026-01-06', 1000, 322.76, null],
+    ],
+  );
+});
+
+test('une virgule de décimales sans guillemets n’invente pas un prix', () => {
+  // « 322,76 » est coupé en deux colonnes : mieux vaut demander que lire 322
+  const [x] = app.lireTableau(
+    'Date,Sens,Société,Quantité,Prix\n2026-01-05,Achat,Banque Argane,10,322,76',
+  );
+  assert.deepEqual(x.er, ['quantité', 'prix']);
+});
+
+test('les tableaux à point-virgule et à tabulation se lisent comme avant', () => {
+  const attendu = [['A', 'ARG', '2026-01-05', 10, 322.76, null]];
+  assert.deepEqual(
+    tableau('Date;Sens;Société;Quantité;Prix\n05/01/2026;Achat;Banque Argane;10;322,76'),
+    attendu,
+  );
+  assert.deepEqual(
+    tableau('Date\tSens\tSociété\tQuantité\tPrix\n05/01/2026\tAchat\tBanque Argane\t10\t322.76'),
+    attendu,
+  );
+});
+
+test('« 1 000 actions » veut dire mille', () => {
+  for (const [q, n] of [
+    ['et si j’achetais 1 000 Banque Argane ?', 1000],
+    ['et si j’achetais 1\u202f000 Banque Argane ?', 1000],
+    ['acheter 1.500 ARG', 1500],
+    ['acheter 1000 ARG', 1000],
+    ['acheter 10 ARG', 10],
+    ['acheter 2,5 NOVA', 2.5],
+    ['acheter des ARG', null],
+  ])
+    assert.equal(app.lireQuantite(q), n, q);
 });

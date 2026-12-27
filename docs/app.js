@@ -12,12 +12,13 @@ let tauxFrais = 0.0099,
   symboleDevise = 'DH',
   estUSA = false,
   nomsIndices = ['MASI', 'MASI 20'];
-const formatEntier = (x) => Math.round(x).toLocaleString('fr-FR'),
+// « + 0 » : JavaScript connaît un zéro négatif, qui s'afficherait « -0 »
+const formatEntier = (x) => (Math.round(x) + 0).toLocaleString('fr-FR'),
   formatDecimal = (x) =>
     x.toLocaleString('fr-FR', { minimumFractionDigits: 2, maximumFractionDigits: 2 });
-const formatPourcent = (x) => (x >= 0 ? '+' : '−') + formatDecimal(Math.abs(x * 100)) + ' %',
+const formatPourcent = (x) => (x > -0.00005 ? '+' : '−') + formatDecimal(Math.abs(x * 100)) + ' %',
   classeSigne = (x) => (x >= 0 ? 'g' : 'l'),
-  montantSigne = (x) => (x >= 0 ? '+' : '−') + formatEntier(Math.abs(x)) + ' ' + symboleDevise;
+  montantSigne = (x) => (x > -0.5 ? '+' : '−') + formatEntier(Math.abs(x)) + ' ' + symboleDevise;
 // Neutralise les caractères spéciaux : un texte venu de l'extérieur ne peut pas injecter de HTML
 const echapper = (t) => String(t).replace(/[&<>"']/g, (c) => '&#' + c.charCodeAt(0) + ';');
 const formatDate = (d, o = { day: 'numeric', month: 'short', year: 'numeric' }) => {
@@ -1353,9 +1354,12 @@ function supprimerDessin() {
   dessinerBarreOutils();
   rafraichir();
 }
+// Annule le dernier changement de la société affichée, jamais celui d'une autre
+const derniereAnnulation = () => annulations.map((u) => u[0]).lastIndexOf(cleDessins());
 function annulerDessin() {
-  const u = annulations.pop();
-  if (!u) return;
+  const i = derniereAnnulation();
+  if (i < 0) return;
+  const [u] = annulations.splice(i, 1);
   dessins[u[0]] = JSON.parse(u[1]);
   dessinChoisi = null;
   garderDessins();
@@ -1383,7 +1387,7 @@ function dessinerBarreOutils() {
   const o = dessinSelectionne(),
     b = $('dtb');
   b.hidden = !o || !estMarche();
-  $('d-undo').disabled = !annulations.length;
+  $('d-undo').disabled = derniereAnnulation() < 0;
   $('d-clr').disabled = !dessinsActuels().length;
   if (!o) return;
   b.innerHTML =
@@ -2024,7 +2028,8 @@ const aujourdhui = () => {
   const d = new Date();
   return `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, '0')}-${String(d.getDate()).padStart(2, '0')}`;
 };
-// Une opération passée avant une division d'actions est convertie, sauf si son prix est déjà ajusté
+// Une opération passée avant une division d'actions connue est convertie, sauf si son prix est déjà ajusté
+// On ne devine jamais une division d'après le prix : une faute de frappe y ressemble trop
 function convertirOperation(o) {
   const s = divisions[o.t],
     i = indexSociete[o.t],
@@ -2040,22 +2045,31 @@ function convertirOperation(o) {
       sp = true;
     }
   }
-  if (estUSA && !sp) {
-    const c = cours[k][i],
-      z = c ? p / c : 1;
-    for (const n of [2, 3, 4, 5, 6, 7, 8, 10, 15, 20, 25, 30, 40, 50])
-      if (Math.abs(z / n - 1) < 0.07) {
-        q *= n;
-        p /= n;
-        sp = true;
-        break;
-      }
-  }
   return { ...o, k, q, p, sp, fr: o.f ?? o.q * o.p * tauxFrais, est: o.f == null };
+}
+// Range les opérations par date, puis par ordre de saisie. Si une vente dépasse ce qu'on a,
+// les achats du même jour et de la même action passent avant elle
+function ordonnerOperations(ops) {
+  const a = [...ops].sort((x, y) => (x.d < y.d ? -1 : x.d > y.d ? 1 : x.i - y.i)),
+    tenu = {};
+  for (let i = 0; i < a.length; i++) {
+    const o = a[i],
+      n = tenu[o.t] || 0;
+    if (o.s === 'V' && o.q > n + 1e-9) {
+      const j = a.findIndex((x, k) => k > i && x.d === o.d && x.t === o.t && x.s === 'A');
+      if (j > 0) {
+        a.splice(i, 0, ...a.splice(j, 1));
+        i--; // On reprend à la même place, qui contient maintenant l'achat
+        continue;
+      }
+    }
+    tenu[o.t] = o.s === 'A' ? n + o.q : Math.max(0, n - o.q);
+  }
+  return a;
 }
 // Rejoue toutes les opérations, séance par séance : positions, coût moyen avec frais, gains, dividendes nets et comparaison avec l'indice
 function calculerPortefeuille(ops, indices, marches) {
-  ops = ops.sort((a, b) => (a.d < b.d ? -1 : a.d > b.d ? 1 : a.i - b.i));
+  ops = ordonnerOperations(ops);
   const avertissements = [];
   const partsIndice = Object.fromEntries(marches.map((m) => [m, 0]));
   const debut = ops[0].k,
@@ -2088,7 +2102,7 @@ function calculerPortefeuille(ops, indices, marches) {
       !(o.s === 'A' && (o.k < 4 || !cours[o.k - 4][indexSociete[o.t]]))
     )
       avertissements.push(
-        `${societes[indexSociete[o.t]].n}, ${formatDateCourte(o.d)} : ton prix (${formatDecimal(o.p)}) est loin du cours du jour (${formatDecimal(c)}). Vérifie la date ou le prix.`,
+        `${societes[indexSociete[o.t]].n}, ${formatDateCourte(o.d)} : ton prix (${formatDecimal(o.p)}) est loin du cours du jour (${formatDecimal(c)}). Vérifie la date ou le prix.${o.m === 'us' ? ' Si l’action a été divisée depuis, saisis la quantité et le prix d’après la division.' : ''}`,
       );
   }
   if (ops[0].d < joursReels[0])
@@ -2714,8 +2728,13 @@ function distanceLevenshtein(a, b) {
   }
   return p[b.length];
 }
-const lireNombre = (x) => {
+// « 1.234 » et « 1,234,567 » : des groupes de trois chiffres sont des milliers.
+// « 1,234 » vaut 1,234 en français ; avec anglais = true, le point est la virgule des décimales et « 1,234 » vaut 1 234
+const lireNombre = (x, anglais = false) => {
   let s = String(x ?? '').replace(/[^\d,.\-]/g, '');
+  const points = /^-?[1-9]\d{0,2}(\.\d{3})+$/.test(s) ? s.split('.').length - 1 : 0,
+    virgules = /^-?[1-9]\d{0,2}(,\d{3})+$/.test(s) ? s.split(',').length - 1 : 0;
+  if (points > 1 || virgules > 1 || (anglais ? virgules : points)) return +s.replace(/[.,]/g, '');
   if (s.includes(',') && s.includes('.'))
     s =
       s.lastIndexOf(',') > s.lastIndexOf('.')
@@ -2724,6 +2743,8 @@ const lireNombre = (x) => {
   else s = s.replace(',', '.');
   return s === '' ? NaN : +s;
 };
+// Dans Excel, 322.125 est toujours un nombre à virgule : le zéro ajouté évite de le lire comme 322 125
+const nombreExcel = (v) => String(v).replace(/\.\d{3}$/, (d) => d + '0');
 function lireDate(x) {
   let m = String(x)
     .trim()
@@ -2749,33 +2770,57 @@ const COLONNES = {
   p: /^(prix|cours|pu|px|pru|cmp)/,
   f: /^(frais|commission)/,
 };
+// Coupe une ligne de CSV. Un séparateur placé entre guillemets fait partie du texte
+function couperLigne(l, separateur) {
+  const cases = [''];
+  let guillemets = false;
+  for (const x of l)
+    if (x === '"') guillemets = !guillemets;
+    else if (x === separateur && !guillemets) cases.push('');
+    else cases[cases.length - 1] += x;
+  return cases;
+}
+// Trouve quelle colonne contient la date, la société… Renvoie null si la ligne n'est pas un titre de tableau
+function lireTitres(cases) {
+  const m = {};
+  cases.map(simplifier).forEach((x, j) => {
+    for (const k in COLONNES)
+      if (m[k] === undefined && COLONNES[k].test(x)) {
+        m[k] = j;
+        break;
+      }
+  });
+  return m.t !== undefined && (m.q !== undefined || m.p !== undefined) ? m : null;
+}
 function lireTableau(txt) {
-  const R = txt
-    .split(/\r?\n/)
-    .filter((l) => l.trim())
-    .map((l) => (l.includes('\t') ? l.split('\t') : l.split(';')));
+  const lignes = txt.split(/\r?\n/).filter((l) => l.trim()),
+    // La virgule ne sépare les colonnes que si la ligne de titres le montre
+    parVirgules =
+      !/[\t;]/.test(txt) && lignes.some((l) => l.includes(',') && lireTitres(couperLigne(l, ','))),
+    R = lignes.map((l) =>
+      l.includes('\t') ? l.split('\t') : couperLigne(l, parVirgules ? ',' : ';'),
+    ),
+    // Un nombre comme « 420.85 » montre que le point sert aux décimales dans tout le fichier
+    anglais = R.some((c) => c.some((x) => /^\s*\d+\.(\d{1,2}|\d{4,})\s*$/.test(x))) || parVirgules;
   let map = { d: 0, s: 1, t: 2, q: 3, p: 4, f: 5 },
+    largeur = Infinity,
     out = [];
   R.forEach((c, i) => {
-    const z = c.map(simplifier),
-      m = {};
-    z.forEach((x, j) => {
-      for (const k in COLONNES)
-        if (m[k] === undefined && COLONNES[k].test(x)) {
-          m[k] = j;
-          break;
-        }
-    });
-    if (m.t !== undefined && (m.q !== undefined || m.p !== undefined)) {
-      map = m;
+    const titres = lireTitres(c);
+    if (titres) {
+      map = titres;
+      if (parVirgules) largeur = c.length;
       return;
     }
-    const g = (k) => (map[k] === undefined ? '' : (c[map[k]] ?? '').trim()),
+    // Trop de colonnes : une virgule de décimales a coupé un nombre. On laisse les chiffres à compléter
+    const decale = c.slice(largeur).some((x) => x.trim()),
+      g = (k) =>
+        map[k] === undefined || (decale && 'qpf'.includes(k)) ? '' : (c[map[k]] ?? '').trim(),
       d = lireDate(g('d')),
       t = reconnaitreSociete(g('t'), d || ''),
-      q = lireNombre(g('q')),
-      p = lireNombre(g('p')),
-      f = lireNombre(g('f')),
+      q = lireNombre(g('q'), anglais),
+      p = lireNombre(g('p'), anglais),
+      f = lireNombre(g('f'), anglais),
       er = [];
     if (!d) er.push('date');
     if (!t) er.push('société');
@@ -2787,7 +2832,8 @@ function lireTableau(txt) {
       er,
       o: {
         d,
-        s: /^(v|s)/.test(simplifier(g('s'))) || q < 0 ? 'V' : 'A',
+        // « Souscription » commence par s, mais c'est un achat
+        s: /^(v|s$|sel|sold|sortie|cession)/.test(simplifier(g('s'))) || q < 0 ? 'V' : 'A',
         t,
         q: Math.abs(q),
         p,
@@ -3609,7 +3655,7 @@ async function lireExcel(f) {
             v = q
               ? `${q.y}-${String(q.m).padStart(2, '0')}${/d/i.test(c.z) ? '-' + String(q.d).padStart(2, '0') : ''}`
               : '';
-          } else v = c.t === 'n' ? String(c.v) : c.t === 'e' ? '' : String(c.w ?? c.v);
+          } else v = c.t === 'n' ? nombreExcel(c.v) : c.t === 'e' ? '' : String(c.w ?? c.v);
         }
         l.push(v.replace(/\s+/g, ' '));
       }
@@ -5187,6 +5233,9 @@ function lecturesPossibles(ligne) {
       // Tesseract perd parfois la virgule : « 523857 » peut être 5 238,57. Le cours du jour tranchera
       if (/^\d{4,}$/.test(jetons[i]))
         suite.push([...r, { v: jetons[i].slice(0, -2) + ',' + jetons[i].slice(-2), j: i }]);
+      // « 1.234 » : des milliers, ou un prix à trois décimales
+      if (/^\d{1,3}\.\d{3}$/.test(jetons[i]))
+        suite.push([...r, { v: jetons[i].replace('.', ','), j: i }]);
       const avant = r[r.length - 1];
       if (
         avant &&
@@ -5333,6 +5382,7 @@ const TYPES_ALERTES = {
   h: 'passe au-dessus de',
   j: 'bouge en un jour d’au moins',
 };
+const MAX_ALERTES = 60;
 const alertesValides = (a) =>
   Array.isArray(a)
     ? a
@@ -5346,7 +5396,7 @@ const alertesValides = (a) =>
             x.v > 0 &&
             /^\d{4}-\d\d-\d\d$/.test(x.f),
         )
-        .slice(0, 60)
+        .slice(0, MAX_ALERTES)
         .map((x) => ({
           i: x.i.slice(0, 20),
           t: x.t,
@@ -5504,6 +5554,11 @@ $('alf').onsubmit = (e) => {
     k = $('a-k').value,
     v = +$('a-v').value;
   if (!marchesCharges[m] || !t || !(v > 0)) return;
+  if (alertes.length >= MAX_ALERTES) {
+    $('a-s').textContent =
+      `Tu as déjà ${MAX_ALERTES} alertes, le maximum. Supprimes-en une avant d’en créer une autre.`;
+    return;
+  }
   const p = avecMarche(m, () => cours[nbReelles - 1][indexSociete[t]]);
   if ((k === 'b' && p <= v) || (k === 'h' && p >= v)) {
     $('a-s').textContent =
@@ -5870,7 +5925,7 @@ function pointsARegarder(f) {
     ]);
   return c;
 }
-const signe = (x) => (x > 0 ? '+' : x < 0 ? '−' : '') + formatEntier(Math.abs(x));
+const signe = (x) => (x >= 0.5 ? '+' : x <= -0.5 ? '−' : '') + formatEntier(Math.abs(x));
 // Les calculs que l'assistant peut demander. Aucun ne modifie le portefeuille
 const CALCULS = {
   societe([m, t]) {
@@ -6469,7 +6524,8 @@ $('exemple').onclick = () => {
     f: null,
     ...(n && { n }),
   });
-  operations = [
+  // L'exemple est marocain : on lit les cours de Casablanca, même si la simulation est sur USA
+  operations = dansMarche('ma', () => [
     ligne('2024-02-05', 'A', 'ARG', 12, 'Banque solide, dividende régulier'),
     // Achat fait avant la division par 10 : l'app doit le convertir toute seule
     ligne('2024-09-10', 'A', 'OUR', 2, 'Je crois à la hausse des métaux', 10),
@@ -6477,7 +6533,14 @@ $('exemple').onclick = () => {
     ligne('2025-07-08', 'A', 'PRT', 10, 'Diversifier hors de la banque'),
     ligne('2025-11-18', 'V', 'ARG', 4),
     ligne('2026-04-14', 'A', 'SUC', 20),
-  ];
+  ]);
+  if (marchePortefeuille === 'us') {
+    marchePortefeuille = 'ma';
+    try {
+      localStorage.setItem('bvc-rm', 'ma');
+    } catch {}
+    afficherChoixMarche();
+  }
   garderOperations();
   $('rmsg').textContent = 'Exemple chargé. Ce n’est pas une recommandation.';
 };
@@ -7246,6 +7309,12 @@ const lirePourcent = (q) => {
   const n = z.match(/\b(?:de|perd\w*|baiss\w*|mont\w*)\s+(\d{1,2})\b(?!\s*(?:action|titre))/);
   return n ? +n[1] : null;
 };
+// Un nombre d'actions : « 1 000 », « 1.000 » et « 1,000 » valent tous mille
+const lireQuantite = (q) => {
+  const m = q.match(/[1-9]\d{0,2}(?:[\s.,]\d{3})+(?!\d)|\d+(?:[.,]\d+)?/);
+  if (!m) return null;
+  return /^[1-9]\d{0,2}([\s.,]\d{3})+$/.test(m[0]) ? +m[0].replace(/\D/g, '') : lireNombre(m[0]);
+};
 const estHausse = (q) => {
   const z = sansAccents(q);
   return (
@@ -7531,7 +7600,9 @@ const REPONSES = {
         t: 'Ta simulation est sur l’autre bourse. Change de bourse en haut de l’écran, puis repose ta question.',
         s: suite('m:aide'),
       };
-    const n = q.match(/\d+/);
+    const lu = lireQuantite(q),
+      // La simulation n'accepte que des actions entières
+      n = w === 'simu' ? Math.floor(lu) : lu;
     if (!c || !n)
       return {
         t: 'Je peux montrer l’effet d’un achat ou d’une vente, sans rien enregistrer. Écris le nombre et la société, par exemple :\n- « Et si j’achetais 10 Pharma Oasis ? »\n- « Et si je vendais 3 Banque Argane ? »',
@@ -7540,7 +7611,7 @@ const REPONSES = {
     const nom = dansMarche(c[0], () => societes[indexSociete[c[1]]].n),
       vente = /vend|vente/.test(sansAccents(q)),
       r = await CALCULS.essai(w, [
-        { sens: vente ? 'vente' : 'achat', marche: c[0], code: c[1], quantite: +n[0] },
+        { sens: vente ? 'vente' : 'achat', marche: c[0], code: c[1], quantite: n },
       ]),
       a = r.avant,
       b = r.apres,
@@ -7550,7 +7621,7 @@ const REPONSES = {
           : 'non mesurée';
     return {
       t: aLaLigne([
-        `**${vente ? 'Vendre' : 'Acheter'} ${n[0]} ${nom}** (essai, rien n’est enregistré) :`,
+        `**${vente ? 'Vendre' : 'Acheter'} ${virgule(n, 4)} ${nom}** (essai, rien n’est enregistré) :`,
         `- ${vente ? 'Tu recevrais' : 'Tu dépenserais'} environ ${formatEntier(Math.abs(r.argent_recu_ou_depense))} ${r.devise}, dont ${formatEntier(r.frais_estimes)} de frais.`,
         `- Poids de ${nom} : ${pourcent(a.poids_pct[nom] || 0)} → **${pourcent(b.poids_pct[nom] || 0)}**`,
         `- VaR sur un jour : ${v(a)} → **${v(b)}**`,

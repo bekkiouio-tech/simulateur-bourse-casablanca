@@ -117,6 +117,9 @@ function lecturesPossibles(ligne) {
       // Tesseract perd parfois la virgule : « 523857 » peut être 5 238,57. Le cours du jour tranchera
       if (/^\d{4,}$/.test(jetons[i]))
         suite.push([...r, { v: jetons[i].slice(0, -2) + ',' + jetons[i].slice(-2), j: i }]);
+      // « 1.234 » : des milliers, ou un prix à trois décimales
+      if (/^\d{1,3}\.\d{3}$/.test(jetons[i]))
+        suite.push([...r, { v: jetons[i].replace('.', ','), j: i }]);
       const avant = r[r.length - 1];
       if (
         avant &&

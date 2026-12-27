@@ -10,12 +10,13 @@ let tauxFrais = 0.0099,
   symboleDevise = 'DH',
   estUSA = false,
   nomsIndices = ['MASI', 'MASI 20'];
-const formatEntier = (x) => Math.round(x).toLocaleString('fr-FR'),
+// « + 0 » : JavaScript connaît un zéro négatif, qui s'afficherait « -0 »
+const formatEntier = (x) => (Math.round(x) + 0).toLocaleString('fr-FR'),
   formatDecimal = (x) =>
     x.toLocaleString('fr-FR', { minimumFractionDigits: 2, maximumFractionDigits: 2 });
-const formatPourcent = (x) => (x >= 0 ? '+' : '−') + formatDecimal(Math.abs(x * 100)) + ' %',
+const formatPourcent = (x) => (x > -0.00005 ? '+' : '−') + formatDecimal(Math.abs(x * 100)) + ' %',
   classeSigne = (x) => (x >= 0 ? 'g' : 'l'),
-  montantSigne = (x) => (x >= 0 ? '+' : '−') + formatEntier(Math.abs(x)) + ' ' + symboleDevise;
+  montantSigne = (x) => (x > -0.5 ? '+' : '−') + formatEntier(Math.abs(x)) + ' ' + symboleDevise;
 // Neutralise les caractères spéciaux : un texte venu de l'extérieur ne peut pas injecter de HTML
 const echapper = (t) => String(t).replace(/[&<>"']/g, (c) => '&#' + c.charCodeAt(0) + ';');
 const formatDate = (d, o = { day: 'numeric', month: 'short', year: 'numeric' }) => {

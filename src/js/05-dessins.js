@@ -586,9 +586,12 @@ function supprimerDessin() {
   dessinerBarreOutils();
   rafraichir();
 }
+// Annule le dernier changement de la société affichée, jamais celui d'une autre
+const derniereAnnulation = () => annulations.map((u) => u[0]).lastIndexOf(cleDessins());
 function annulerDessin() {
-  const u = annulations.pop();
-  if (!u) return;
+  const i = derniereAnnulation();
+  if (i < 0) return;
+  const [u] = annulations.splice(i, 1);
   dessins[u[0]] = JSON.parse(u[1]);
   dessinChoisi = null;
   garderDessins();
@@ -616,7 +619,7 @@ function dessinerBarreOutils() {
   const o = dessinSelectionne(),
     b = $('dtb');
   b.hidden = !o || !estMarche();
-  $('d-undo').disabled = !annulations.length;
+  $('d-undo').disabled = derniereAnnulation() < 0;
   $('d-clr').disabled = !dessinsActuels().length;
   if (!o) return;
   b.innerHTML =

@@ -52,6 +52,12 @@ const lirePourcent = (q) => {
   const n = z.match(/\b(?:de|perd\w*|baiss\w*|mont\w*)\s+(\d{1,2})\b(?!\s*(?:action|titre))/);
   return n ? +n[1] : null;
 };
+// Un nombre d'actions : « 1 000 », « 1.000 » et « 1,000 » valent tous mille
+const lireQuantite = (q) => {
+  const m = q.match(/[1-9]\d{0,2}(?:[\s.,]\d{3})+(?!\d)|\d+(?:[.,]\d+)?/);
+  if (!m) return null;
+  return /^[1-9]\d{0,2}([\s.,]\d{3})+$/.test(m[0]) ? +m[0].replace(/\D/g, '') : lireNombre(m[0]);
+};
 const estHausse = (q) => {
   const z = sansAccents(q);
   return (
@@ -337,7 +343,9 @@ const REPONSES = {
         t: 'Ta simulation est sur l’autre bourse. Change de bourse en haut de l’écran, puis repose ta question.',
         s: suite('m:aide'),
       };
-    const n = q.match(/\d+/);
+    const lu = lireQuantite(q),
+      // La simulation n'accepte que des actions entières
+      n = w === 'simu' ? Math.floor(lu) : lu;
     if (!c || !n)
       return {
         t: 'Je peux montrer l’effet d’un achat ou d’une vente, sans rien enregistrer. Écris le nombre et la société, par exemple :\n- « Et si j’achetais 10 Pharma Oasis ? »\n- « Et si je vendais 3 Banque Argane ? »',
@@ -346,7 +354,7 @@ const REPONSES = {
     const nom = dansMarche(c[0], () => societes[indexSociete[c[1]]].n),
       vente = /vend|vente/.test(sansAccents(q)),
       r = await CALCULS.essai(w, [
-        { sens: vente ? 'vente' : 'achat', marche: c[0], code: c[1], quantite: +n[0] },
+        { sens: vente ? 'vente' : 'achat', marche: c[0], code: c[1], quantite: n },
       ]),
       a = r.avant,
       b = r.apres,
@@ -356,7 +364,7 @@ const REPONSES = {
           : 'non mesurée';
     return {
       t: aLaLigne([
-        `**${vente ? 'Vendre' : 'Acheter'} ${n[0]} ${nom}** (essai, rien n’est enregistré) :`,
+        `**${vente ? 'Vendre' : 'Acheter'} ${virgule(n, 4)} ${nom}** (essai, rien n’est enregistré) :`,
         `- ${vente ? 'Tu recevrais' : 'Tu dépenserais'} environ ${formatEntier(Math.abs(r.argent_recu_ou_depense))} ${r.devise}, dont ${formatEntier(r.frais_estimes)} de frais.`,
         `- Poids de ${nom} : ${pourcent(a.poids_pct[nom] || 0)} → **${pourcent(b.poids_pct[nom] || 0)}**`,
         `- VaR sur un jour : ${v(a)} → **${v(b)}**`,

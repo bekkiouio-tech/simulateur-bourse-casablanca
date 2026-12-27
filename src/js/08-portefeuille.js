@@ -14,7 +14,8 @@ const aujourdhui = () => {
   const d = new Date();
   return `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, '0')}-${String(d.getDate()).padStart(2, '0')}`;
 };
-// Une opération passée avant une division d'actions est convertie, sauf si son prix est déjà ajusté
+// Une opération passée avant une division d'actions connue est convertie, sauf si son prix est déjà ajusté
+// On ne devine jamais une division d'après le prix : une faute de frappe y ressemble trop
 function convertirOperation(o) {
   const s = divisions[o.t],
     i = indexSociete[o.t],
@@ -30,22 +31,31 @@ function convertirOperation(o) {
       sp = true;
     }
   }
-  if (estUSA && !sp) {
-    const c = cours[k][i],
-      z = c ? p / c : 1;
-    for (const n of [2, 3, 4, 5, 6, 7, 8, 10, 15, 20, 25, 30, 40, 50])
-      if (Math.abs(z / n - 1) < 0.07) {
-        q *= n;
-        p /= n;
-        sp = true;
-        break;
-      }
-  }
   return { ...o, k, q, p, sp, fr: o.f ?? o.q * o.p * tauxFrais, est: o.f == null };
+}
+// Range les opérations par date, puis par ordre de saisie. Si une vente dépasse ce qu'on a,
+// les achats du même jour et de la même action passent avant elle
+function ordonnerOperations(ops) {
+  const a = [...ops].sort((x, y) => (x.d < y.d ? -1 : x.d > y.d ? 1 : x.i - y.i)),
+    tenu = {};
+  for (let i = 0; i < a.length; i++) {
+    const o = a[i],
+      n = tenu[o.t] || 0;
+    if (o.s === 'V' && o.q > n + 1e-9) {
+      const j = a.findIndex((x, k) => k > i && x.d === o.d && x.t === o.t && x.s === 'A');
+      if (j > 0) {
+        a.splice(i, 0, ...a.splice(j, 1));
+        i--; // On reprend à la même place, qui contient maintenant l'achat
+        continue;
+      }
+    }
+    tenu[o.t] = o.s === 'A' ? n + o.q : Math.max(0, n - o.q);
+  }
+  return a;
 }
 // Rejoue toutes les opérations, séance par séance : positions, coût moyen avec frais, gains, dividendes nets et comparaison avec l'indice
 function calculerPortefeuille(ops, indices, marches) {
-  ops = ops.sort((a, b) => (a.d < b.d ? -1 : a.d > b.d ? 1 : a.i - b.i));
+  ops = ordonnerOperations(ops);
   const avertissements = [];
   const partsIndice = Object.fromEntries(marches.map((m) => [m, 0]));
   const debut = ops[0].k,
@@ -78,7 +88,7 @@ function calculerPortefeuille(ops, indices, marches) {
       !(o.s === 'A' && (o.k < 4 || !cours[o.k - 4][indexSociete[o.t]]))
     )
       avertissements.push(
-        `${societes[indexSociete[o.t]].n}, ${formatDateCourte(o.d)} : ton prix (${formatDecimal(o.p)}) est loin du cours du jour (${formatDecimal(c)}). Vérifie la date ou le prix.`,
+        `${societes[indexSociete[o.t]].n}, ${formatDateCourte(o.d)} : ton prix (${formatDecimal(o.p)}) est loin du cours du jour (${formatDecimal(c)}). Vérifie la date ou le prix.${o.m === 'us' ? ' Si l’action a été divisée depuis, saisis la quantité et le prix d’après la division.' : ''}`,
       );
   }
   if (ops[0].d < joursReels[0])

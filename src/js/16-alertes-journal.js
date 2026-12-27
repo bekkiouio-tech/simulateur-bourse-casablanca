@@ -10,6 +10,7 @@ const TYPES_ALERTES = {
   h: 'passe au-dessus de',
   j: 'bouge en un jour d’au moins',
 };
+const MAX_ALERTES = 60;
 const alertesValides = (a) =>
   Array.isArray(a)
     ? a
@@ -23,7 +24,7 @@ const alertesValides = (a) =>
             x.v > 0 &&
             /^\d{4}-\d\d-\d\d$/.test(x.f),
         )
-        .slice(0, 60)
+        .slice(0, MAX_ALERTES)
         .map((x) => ({
           i: x.i.slice(0, 20),
           t: x.t,
@@ -181,6 +182,11 @@ $('alf').onsubmit = (e) => {
     k = $('a-k').value,
     v = +$('a-v').value;
   if (!marchesCharges[m] || !t || !(v > 0)) return;
+  if (alertes.length >= MAX_ALERTES) {
+    $('a-s').textContent =
+      `Tu as déjà ${MAX_ALERTES} alertes, le maximum. Supprimes-en une avant d’en créer une autre.`;
+    return;
+  }
   const p = avecMarche(m, () => cours[nbReelles - 1][indexSociete[t]]);
   if ((k === 'b' && p <= v) || (k === 'h' && p >= v)) {
     $('a-s').textContent =

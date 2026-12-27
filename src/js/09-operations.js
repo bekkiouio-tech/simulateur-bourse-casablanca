@@ -145,8 +145,13 @@ function distanceLevenshtein(a, b) {
   }
   return p[b.length];
 }
-const lireNombre = (x) => {
+// « 1.234 » et « 1,234,567 » : des groupes de trois chiffres sont des milliers.
+// « 1,234 » vaut 1,234 en français ; avec anglais = true, le point est la virgule des décimales et « 1,234 » vaut 1 234
+const lireNombre = (x, anglais = false) => {
   let s = String(x ?? '').replace(/[^\d,.\-]/g, '');
+  const points = /^-?[1-9]\d{0,2}(\.\d{3})+$/.test(s) ? s.split('.').length - 1 : 0,
+    virgules = /^-?[1-9]\d{0,2}(,\d{3})+$/.test(s) ? s.split(',').length - 1 : 0;
+  if (points > 1 || virgules > 1 || (anglais ? virgules : points)) return +s.replace(/[.,]/g, '');
   if (s.includes(',') && s.includes('.'))
     s =
       s.lastIndexOf(',') > s.lastIndexOf('.')
@@ -155,6 +160,8 @@ const lireNombre = (x) => {
   else s = s.replace(',', '.');
   return s === '' ? NaN : +s;
 };
+// Dans Excel, 322.125 est toujours un nombre à virgule : le zéro ajouté évite de le lire comme 322 125
+const nombreExcel = (v) => String(v).replace(/\.\d{3}$/, (d) => d + '0');
 function lireDate(x) {
   let m = String(x)
     .trim()
@@ -180,33 +187,57 @@ const COLONNES = {
   p: /^(prix|cours|pu|px|pru|cmp)/,
   f: /^(frais|commission)/,
 };
+// Coupe une ligne de CSV. Un séparateur placé entre guillemets fait partie du texte
+function couperLigne(l, separateur) {
+  const cases = [''];
+  let guillemets = false;
+  for (const x of l)
+    if (x === '"') guillemets = !guillemets;
+    else if (x === separateur && !guillemets) cases.push('');
+    else cases[cases.length - 1] += x;
+  return cases;
+}
+// Trouve quelle colonne contient la date, la société… Renvoie null si la ligne n'est pas un titre de tableau
+function lireTitres(cases) {
+  const m = {};
+  cases.map(simplifier).forEach((x, j) => {
+    for (const k in COLONNES)
+      if (m[k] === undefined && COLONNES[k].test(x)) {
+        m[k] = j;
+        break;
+      }
+  });
+  return m.t !== undefined && (m.q !== undefined || m.p !== undefined) ? m : null;
+}
 function lireTableau(txt) {
-  const R = txt
-    .split(/\r?\n/)
-    .filter((l) => l.trim())
-    .map((l) => (l.includes('\t') ? l.split('\t') : l.split(';')));
+  const lignes = txt.split(/\r?\n/).filter((l) => l.trim()),
+    // La virgule ne sépare les colonnes que si la ligne de titres le montre
+    parVirgules =
+      !/[\t;]/.test(txt) && lignes.some((l) => l.includes(',') && lireTitres(couperLigne(l, ','))),
+    R = lignes.map((l) =>
+      l.includes('\t') ? l.split('\t') : couperLigne(l, parVirgules ? ',' : ';'),
+    ),
+    // Un nombre comme « 420.85 » montre que le point sert aux décimales dans tout le fichier
+    anglais = R.some((c) => c.some((x) => /^\s*\d+\.(\d{1,2}|\d{4,})\s*$/.test(x))) || parVirgules;
   let map = { d: 0, s: 1, t: 2, q: 3, p: 4, f: 5 },
+    largeur = Infinity,
     out = [];
   R.forEach((c, i) => {
-    const z = c.map(simplifier),
-      m = {};
-    z.forEach((x, j) => {
-      for (const k in COLONNES)
-        if (m[k] === undefined && COLONNES[k].test(x)) {
-          m[k] = j;
-          break;
-        }
-    });
-    if (m.t !== undefined && (m.q !== undefined || m.p !== undefined)) {
-      map = m;
+    const titres = lireTitres(c);
+    if (titres) {
+      map = titres;
+      if (parVirgules) largeur = c.length;
       return;
     }
-    const g = (k) => (map[k] === undefined ? '' : (c[map[k]] ?? '').trim()),
+    // Trop de colonnes : une virgule de décimales a coupé un nombre. On laisse les chiffres à compléter
+    const decale = c.slice(largeur).some((x) => x.trim()),
+      g = (k) =>
+        map[k] === undefined || (decale && 'qpf'.includes(k)) ? '' : (c[map[k]] ?? '').trim(),
       d = lireDate(g('d')),
       t = reconnaitreSociete(g('t'), d || ''),
-      q = lireNombre(g('q')),
-      p = lireNombre(g('p')),
-      f = lireNombre(g('f')),
+      q = lireNombre(g('q'), anglais),
+      p = lireNombre(g('p'), anglais),
+      f = lireNombre(g('f'), anglais),
       er = [];
     if (!d) er.push('date');
     if (!t) er.push('société');
@@ -218,7 +249,8 @@ function lireTableau(txt) {
       er,
       o: {
         d,
-        s: /^(v|s)/.test(simplifier(g('s'))) || q < 0 ? 'V' : 'A',
+        // « Souscription » commence par s, mais c'est un achat
+        s: /^(v|s$|sel|sold|sortie|cession)/.test(simplifier(g('s'))) || q < 0 ? 'V' : 'A',
         t,
         q: Math.abs(q),
         p,

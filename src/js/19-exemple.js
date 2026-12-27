@@ -13,7 +13,8 @@ $('exemple').onclick = () => {
     f: null,
     ...(n && { n }),
   });
-  operations = [
+  // L'exemple est marocain : on lit les cours de Casablanca, même si la simulation est sur USA
+  operations = dansMarche('ma', () => [
     ligne('2024-02-05', 'A', 'ARG', 12, 'Banque solide, dividende régulier'),
     // Achat fait avant la division par 10 : l'app doit le convertir toute seule
     ligne('2024-09-10', 'A', 'OUR', 2, 'Je crois à la hausse des métaux', 10),
@@ -21,7 +22,14 @@ $('exemple').onclick = () => {
     ligne('2025-07-08', 'A', 'PRT', 10, 'Diversifier hors de la banque'),
     ligne('2025-11-18', 'V', 'ARG', 4),
     ligne('2026-04-14', 'A', 'SUC', 20),
-  ];
+  ]);
+  if (marchePortefeuille === 'us') {
+    marchePortefeuille = 'ma';
+    try {
+      localStorage.setItem('bvc-rm', 'ma');
+    } catch {}
+    afficherChoixMarche();
+  }
   garderOperations();
   $('rmsg').textContent = 'Exemple chargé. Ce n’est pas une recommandation.';
 };

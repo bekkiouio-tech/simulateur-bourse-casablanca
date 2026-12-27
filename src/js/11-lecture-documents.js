@@ -211,7 +211,7 @@ async function lireExcel(f) {
             v = q
               ? `${q.y}-${String(q.m).padStart(2, '0')}${/d/i.test(c.z) ? '-' + String(q.d).padStart(2, '0') : ''}`
               : '';
-          } else v = c.t === 'n' ? String(c.v) : c.t === 'e' ? '' : String(c.w ?? c.v);
+          } else v = c.t === 'n' ? nombreExcel(c.v) : c.t === 'e' ? '' : String(c.w ?? c.v);
         }
         l.push(v.replace(/\s+/g, ' '));
       }

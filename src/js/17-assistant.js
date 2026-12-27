@@ -240,7 +240,7 @@ function pointsARegarder(f) {
     ]);
   return c;
 }
-const signe = (x) => (x > 0 ? '+' : x < 0 ? '−' : '') + formatEntier(Math.abs(x));
+const signe = (x) => (x >= 0.5 ? '+' : x <= -0.5 ? '−' : '') + formatEntier(Math.abs(x));
 // Les calculs que l'assistant peut demander. Aucun ne modifie le portefeuille
 const CALCULS = {
   societe([m, t]) {
