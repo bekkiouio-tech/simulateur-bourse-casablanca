@@ -181,7 +181,13 @@ $('alf').onsubmit = (e) => {
     t = $('a-t').value,
     k = $('a-k').value,
     v = +$('a-v').value;
-  if (!marchesCharges[m] || !t || !(v > 0)) return;
+  if (!marchesCharges[m] || !t || !(v > 0)) {
+    $('a-s').textContent =
+      v > 0
+        ? 'Aucune société choisie : la liste n’est pas encore chargée. Attends un instant, ou choisis de nouveau la bourse.'
+        : 'Écris un nombre plus grand que zéro.';
+    return;
+  }
   if (alertes.length >= MAX_ALERTES) {
     $('a-s').textContent =
       `Tu as déjà ${MAX_ALERTES} alertes, le maximum. Supprimes-en une avant d’en créer une autre.`;

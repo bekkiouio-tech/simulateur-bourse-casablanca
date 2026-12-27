@@ -2609,6 +2609,14 @@ async function choisirBourseOperation(t) {
   $('o-t').value = marchesCharges[m].ix[t] !== undefined ? t : m === 'us' ? 'NOVA' : 'ARG';
 }
 $('o-m').onchange = () => choisirBourseOperation('');
+// Efface le message d'erreur et la demande de confirmation
+function oublierAvis() {
+  $('o-e').textContent = '';
+  suppressionDemandee = false;
+  $('o-del').textContent = 'Supprimer cette opération';
+}
+let suppressionDemandee = false;
+$('opf').oninput = oublierAvis;
 function ouvrirOperation(i) {
   operationModifiee = i;
   const o = i === null ? { d: '', s: 'A', t: 'ARG', q: '', p: '', f: null } : operations[i];
@@ -2623,6 +2631,7 @@ function ouvrirOperation(i) {
   $('o-f').value = o.f ?? '';
   $('o-n').value = o.n || '';
   $('o-del').hidden = i === null;
+  oublierAvis();
   $('opd').showModal();
 }
 $('opf').onsubmit = (e) => {
@@ -2638,8 +2647,13 @@ $('opf').onsubmit = (e) => {
       m: $('o-m').value,
       n: $('o-n').value,
     };
-  if (!operationsValides([o]).length) return;
-  const o1 = operationsValides([o])[0];
+  oublierAvis();
+  const o1 = operationsValides([o])[0],
+    erreur = erreurOperation(o) || (o1 ? '' : 'Cette opération est incomplète. Vérifie chaque case.');
+  if (erreur) {
+    $('o-e').textContent = erreur;
+    return;
+  }
   operationModifiee === null ? operations.push(o1) : (operations[operationModifiee] = o1);
   if (marchePortefeuille !== 'all' && marchePortefeuille !== marcheDe(o1)) {
     marchePortefeuille = marcheDe(o1);
@@ -2649,7 +2663,15 @@ $('opf').onsubmit = (e) => {
   garderOperations();
 };
 $('o-no').onclick = () => $('opd').close();
-$('o-del').onclick = () => {
+// Deux clics pour supprimer : le premier demande confirmation. Un double-clic rapide ne compte pas
+$('o-del').onclick = (e) => {
+  if (e.detail > 1) return;
+  if (!suppressionDemandee) {
+    suppressionDemandee = true;
+    $('o-del').textContent = 'Oui, supprimer définitivement';
+    $('o-e').textContent = 'Supprimer cette opération ? Tu ne pourras pas revenir en arrière.';
+    return;
+  }
   operations.splice(operationModifiee, 1);
   $('opd').close();
   garderOperations();
@@ -2761,6 +2783,16 @@ function lireDate(x) {
   return isNaN(d) || d.toISOString().slice(0, 10) !== r || r > aujourdhui() || r < '1990'
     ? null
     : r;
+}
+// Dit en clair ce qui empêche d'enregistrer une opération, ou renvoie '' si tout va bien
+function erreurOperation(o) {
+  if (!o.t)
+    return 'Aucune société choisie : la liste n’est pas encore chargée. Attends un instant, ou choisis de nouveau la bourse.';
+  if (!lireDate(o.d)) return 'Cette date n’existe pas, ou elle est dans le futur.';
+  if (!(o.q > 0)) return 'La quantité doit être plus grande que zéro.';
+  if (!(o.p > 0)) return 'Le prix doit être plus grand que zéro.';
+  if (o.f !== null && !(o.f >= 0)) return 'Les frais ne peuvent pas être négatifs.';
+  return '';
 }
 const COLONNES = {
   d: /^date/,
@@ -5553,7 +5585,13 @@ $('alf').onsubmit = (e) => {
     t = $('a-t').value,
     k = $('a-k').value,
     v = +$('a-v').value;
-  if (!marchesCharges[m] || !t || !(v > 0)) return;
+  if (!marchesCharges[m] || !t || !(v > 0)) {
+    $('a-s').textContent =
+      v > 0
+        ? 'Aucune société choisie : la liste n’est pas encore chargée. Attends un instant, ou choisis de nouveau la bourse.'
+        : 'Écris un nombre plus grand que zéro.';
+    return;
+  }
   if (alertes.length >= MAX_ALERTES) {
     $('a-s').textContent =
       `Tu as déjà ${MAX_ALERTES} alertes, le maximum. Supprimes-en une avant d’en créer une autre.`;

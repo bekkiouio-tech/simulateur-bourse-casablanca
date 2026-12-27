@@ -18,7 +18,7 @@ const app = new Function(
   ${js('15-lecture-photo.js')}${js('20-lecons.js')}${js('21-modele.js')}${js('22-reponses.js')}
   chargerDonnees(...arguments[2]);
   return { lireTexteOperations, trouverDate, lecturesPossibles, classer, lireModele, masquerSocietes, LECONS, PARCOURS, coursDe, DETRESSE, REPONSES, sansAccents, repondre,
-    lireNombre, lireTableau, nombreExcel, lireQuantite,
+    lireNombre, lireTableau, nombreExcel, lireQuantite, erreurOperation,
     prix: (t, d) => cours[seanceApres(d)][indexSociete[t]] };`,
 )(
   {},
@@ -239,4 +239,20 @@ test('« 1 000 actions » veut dire mille', () => {
     ['acheter des ARG', null],
   ])
     assert.equal(app.lireQuantite(q), n, q);
+});
+
+test('une opération refusée dit pourquoi', () => {
+  const bonne = { d: '2026-01-05', s: 'A', t: 'ARG', q: 10, p: 320, f: null };
+  assert.equal(app.erreurOperation(bonne), '');
+  assert.equal(app.erreurOperation({ ...bonne, f: 0 }), '');
+  for (const [change, mot] of [
+    [{ t: '' }, /société/],
+    [{ d: '' }, /date/],
+    [{ d: '2026-02-31' }, /date/],
+    [{ d: '2999-01-01' }, /futur/],
+    [{ q: 0 }, /quantité/],
+    [{ p: NaN }, /prix/],
+    [{ f: -1 }, /frais/],
+  ])
+    assert.match(app.erreurOperation({ ...bonne, ...change }), mot);
 });
