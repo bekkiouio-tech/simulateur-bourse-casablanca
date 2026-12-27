@@ -1,0 +1,799 @@
+# m:bilan
+fais le bilan de mon portefeuille
+analyse mon portefeuille
+que penses-tu de mon portefeuille
+donne-moi un résumé de mon portefeuille
+mon portefeuille est-il bon
+comment va mon portefeuille
+fais-moi un point complet
+où j'en suis avec mes actions
+regarde mon portefeuille et dis-moi ce que tu vois
+état de mon portefeuille
+analyse complète de mes positions
+vue d'ensemble de mes investissements
+dis moi tout sur mon portefeuille
+résume ma situation
+quel est l'état de mes placements
+tu peux analyser ce que j'ai acheté
+points forts et points faibles de mon portefeuille
+diagnostic de mon portefeuille
+note mon portefeuille
+évalue mon portefeuille stp
+# m:gain
+combien j'ai gagné
+quel est mon gain
+est-ce que je gagne de l'argent
+combien j'ai perdu au total
+je suis en gain ou en perte
+mon bénéfice total
+ma performance
+quelle est ma plus-value totale
+combien ça m'a rapporté
+mes gains depuis le début
+je suis à combien
+est-ce que je suis rentable
+mon résultat total
+combien vaut mon gain en cours
+quel est mon rendement depuis mon premier achat
+c'est quoi ma performance globale
+combien j'ai fait de bénéfice
+j'ai gagné combien d'argent depuis que j'ai commencé
+mes profits
+# m:valeur
+combien vaut mon portefeuille
+quelle est la valeur de mon portefeuille
+combien d'argent j'ai en actions
+valeur totale de mes actions
+combien j'ai en tout
+quel est le montant de mon portefeuille
+total de mes placements aujourd'hui
+si je vends tout je récupère combien
+mon capital actuel
+ça vaut combien tout ce que j'ai
+combien d'argent j'ai investi
+combien j'ai mis au total
+# m:meilleure
+quelle est ma meilleure action
+quelle action m'a le plus rapporté
+mon meilleur investissement
+quelles sont mes actions gagnantes
+sur quoi je gagne le plus
+quelle position a le plus monté
+mes meilleures performances
+mon plus gros gain
+laquelle de mes actions marche le mieux
+top de mes actions
+quelle est ma plus belle réussite
+quelles actions sont en hausse dans mon portefeuille
+# m:pire
+quelle est ma pire action
+où est-ce que je perds le plus
+quelles actions me font perdre de l'argent
+ma plus grosse perte
+mes actions perdantes
+quelle position est la plus mauvaise
+laquelle de mes actions baisse le plus
+mon plus mauvais investissement
+sur quoi je perds
+quelles sont mes positions en perte
+qu'est-ce qui plombe mon portefeuille
+quelle action va le plus mal chez moi
+quelles actions sont en baisse dans mon portefeuille
+# m:risque
+quel est mon risque
+mon portefeuille est-il risqué
+quels sont mes plus gros risques
+combien je peux perdre en un jour
+quelle est la volatilité de mon portefeuille
+donne-moi la var de mon portefeuille
+est-ce que je prends trop de risques
+à quel point mon portefeuille bouge
+explique-moi la var avec mes chiffres
+mon niveau de risque
+combien je risque
+c'est dangereux ce que j'ai
+quelle perte je dois craindre
+est-ce que mon portefeuille est stable
+mes risques principaux
+quel est le bêta de mon portefeuille
+combien je peux perdre au maximum en une journée
+évalue mon risque
+mon portefeuille est trop volatil
+# m:diversification
+est-ce que mon portefeuille est assez diversifié
+suis-je bien diversifié
+est-ce que j'ai trop peu d'actions
+est-ce que je suis trop concentré
+mon portefeuille dépend trop d'une seule action
+quel est le poids de chaque action chez moi
+quelle action pèse le plus lourd
+répartition de mon portefeuille
+ma répartition par action
+combien de sociétés j'ai
+est-ce que j'ai mis trop sur une action
+le poids de mes positions
+est ce que je dois diversifier mon portefeuille
+ma diversification
+une action pèse trop lourd dans mon portefeuille qu'est-ce que ça change
+# m:secteurs
+dans quels secteurs je suis investi
+quelle est ma répartition par secteur
+est-ce que j'ai trop de banques
+quels secteurs j'ai
+mon secteur le plus important
+je suis trop exposé à un secteur
+quels secteurs manquent à mon portefeuille
+poids des secteurs dans mon portefeuille
+est-ce que je suis trop dans l'immobilier
+mes secteurs
+dans quel domaine sont mes actions
+# m:dividendes
+combien j'ai touché de dividendes
+mes dividendes
+quels dividendes j'ai reçus
+combien de dividendes mon portefeuille m'a versé
+quel rendement en dividendes a mon portefeuille
+quelles actions me versent un dividende
+total de mes dividendes
+est-ce que j'ai reçu des dividendes cette année
+combien me rapportent mes actions en dividendes
+j'ai gagné combien avec les dividendes
+# m:frais
+combien j'ai payé de frais
+mes frais
+est-ce que je paie trop de frais
+combien me coûtent mes ordres
+total de mes commissions
+quel est le poids de mes frais dans mon portefeuille
+combien m'a coûté mon courtier
+les frais que j'ai payés depuis le début
+est-ce que je fais trop d'opérations
+j'ai dépensé combien en frais
+# m:indice
+est-ce que je fais mieux que l'indice
+est-ce que je bats le masi
+compare mon portefeuille au masi
+mon écart avec l'indice
+ma performance face au marché
+est-ce que j'aurais mieux fait d'acheter l'indice
+je fais mieux ou moins bien que le marché
+d'où vient mon écart avec l'indice quelles opérations ont le plus compté
+comparaison avec le s&p 500 de mon portefeuille
+si j'avais tout mis dans l'indice
+est-ce que je surperforme
+suis-je meilleur que le marché
+je suis en retard sur le masi
+# m:semaine
+comment s'est passée ma semaine
+qu'est-ce qui a changé cette semaine
+mon gain de la semaine
+résumé de la semaine
+combien j'ai gagné cette semaine
+qu'est-ce qui a bougé ces derniers jours
+mes actions cette semaine
+bilan de la semaine
+combien j'ai perdu ces 7 derniers jours
+évolution récente de mon portefeuille
+# m:mois
+comment mes actions ont évolué ce mois-ci
+performance de mes actions sur un mois
+combien mes actions ont pris en un an
+évolution de mes actions sur un an
+performance sur 1 an de mes positions
+tendance de mes actions
+qu'ont fait mes actions depuis un mois
+quelles actions ont monté depuis un an chez moi
+# m:scenario
+et si toutes mes actions perdaient 20 %
+que se passe-t-il si le marché baisse de 10 %
+si la bourse chute de 30 % je perds combien
+simule une baisse de 15 %
+et si mon action monte de 10 %
+combien je perds si argane baisse de 20 %
+scénario de crise
+imagine que tout baisse de moitié
+quel effet aurait une hausse de 5 %
+si ça monte de 25 % je gagne combien
+et si le masi perd 10 %
+teste une chute de 40 pourcent
+stress test de mon portefeuille
+simule un krach sur mon portefeuille
+que devient mon portefeuille en cas de crise
+et si telecom atlas perdait 15%
+combien je gagne si tout monte de 10
+# m:essai
+et si j'achetais 10 actions ciments du rif
+que donnerait mon portefeuille si j'achète 5 argane
+simule un achat de 20 titres
+si je vends 5 actions de mines d'ourika ça change quoi
+teste l'achat de 3 actions pharma oasis
+que se passe-t-il si je vends 10 telecom atlas
+effet d'un achat de 15 actions sur mon risque
+et si j'ajoute 8 sucreries du gharb à mon portefeuille
+essaie de vendre 4 actions
+montre-moi mon portefeuille avec 12 actions de plus
+si je prends 6 ports du détroit quel poids ça fait
+simule la vente de 7 titres
+# m:societe
+parle-moi de banque argane
+que vaut ciments du rif
+donne-moi les chiffres de télécom atlas
+info sur mines d'ourika
+quel est le cours de sucreries du gharb
+comment va pharma oasis
+performance de ports du détroit
+quel est le prix de l'action digital casbah
+analyse nova devices
+présente-moi cliniques tafoukt
+que fait la société logis médina
+cours actuel de argane
+combien vaut une action assurances nejma
+combien j'ai de argane
+quel est mon gain sur telecom atlas
+ma position sur mines d'ourika
+fiche de gaz majorelle
+la volatilité de ciments du rif
+les dividendes de banque sirocco
+donne moi des infos sur cette société
+# m:operations
+quelles sont mes dernières opérations
+liste de mes achats
+qu'est-ce que j'ai acheté récemment
+montre mes transactions
+mon historique
+quand est-ce que j'ai acheté
+mes derniers ordres
+quelles actions j'ai vendues
+mes ventes
+quel est mon premier achat
+combien d'opérations j'ai faites
+# m:prix
+quel est mon prix moyen
+à quel prix j'ai acheté
+mon prix de revient par action
+mon prix d'achat moyen
+à partir de quel cours je suis gagnant
+quel est mon seuil de rentabilité
+prix d'achat de mes actions
+à combien je dois vendre pour ne pas perdre
+mon coût moyen sur chaque action
+# m:journal
+relis mon journal
+que valent mes raisons d'achat
+est-ce que mes raisons étaient bonnes
+relis mon journal avec moi
+pourquoi j'avais acheté cette action
+analyse mes raisons écrites
+mes notes d'achat
+quelles leçons tirer de mon journal
+qu'est-ce que j'avais écrit
+relis mon journal quelles raisons d'achat tiennent encore qu'est-ce que je peux apprendre de mes décisions
+# m:ameliorer
+comment améliorer mon portefeuille
+donne-moi des conseils
+qu'est-ce que je devrais changer
+que me conseilles-tu
+quelles habitudes je pourrais améliorer
+que faire pour progresser
+quelles erreurs je fais
+comment rendre mon portefeuille plus solide
+aide-moi à mieux investir avec ce que j'ai
+quels sont mes points à corriger
+que ferais-tu à ma place
+comment réduire mon risque
+qu'est-ce qui ne va pas dans mon portefeuille
+des conseils pour gérer mon portefeuille
+comment optimiser mon portefeuille
+tes recommandations pour mon portefeuille
+quelle est la prochaine chose à faire
+comment devenir meilleur investisseur
+# m:acheter
+quelle action acheter
+que dois-je acheter maintenant
+quelle est la meilleure action du moment
+dois-je acheter argane
+est-ce que c'est le moment d'acheter ciments du rif
+donne-moi une action qui va monter
+tu me conseilles quelle action
+dans quoi investir
+où placer mon argent
+sur quoi miser
+est-ce que je dois renforcer telecom atlas
+j'ai 1000 dirhams j'achète quoi
+quelles actions sont intéressantes en ce moment
+je dois acheter ou pas
+c'est une bonne action
+bon plan bourse
+faut il acheter des banques
+propose-moi des actions
+est-ce une bonne idée d'acheter mines d'ourika
+# m:vendre
+est-ce que je dois vendre
+dois-je vendre argane
+faut-il vendre maintenant
+quand vendre mes actions
+je garde ou je vends
+est-ce le moment de vendre mines d'ourika
+je dois prendre mes bénéfices
+est-ce que je sors de cette position
+vendre ou garder
+je perds sur telecom atlas comment réfléchir à la suite sans me précipiter
+je devrais tout vendre
+est-ce qu'il faut couper cette position
+# m:prevision
+est-ce que ça va monter
+le masi va monter ou baisser demain
+quel sera le cours dans un mois
+prédis le cours de argane
+prévision pour la bourse
+où sera le marché l'année prochaine
+objectif de cours de ciments du rif
+est-ce que la bourse va s'effondrer
+ça va remonter
+combien vaudra mon portefeuille dans 5 ans
+quelle action va exploser
+la tendance de demain
+ton avis sur l'avenir du marché
+est-ce qu'un krach arrive
+# m:actualite
+quelles sont les nouvelles
+que se passe-t-il à la bourse aujourd'hui
+actualité de banque argane
+pourquoi argane a baissé aujourd'hui
+quelles sont les dernières infos du marché
+des news sur telecom atlas
+pourquoi le masi monte
+résultats publiés récemment
+qu'est-ce qui s'est passé hier en bourse
+pourquoi cette action chute
+# m:stress
+j'ai peur de tout perdre
+je stresse à cause de mes pertes
+je ne dors plus à cause de la bourse
+j'ai perdu beaucoup d'argent je ne sais pas quoi faire
+je panique
+je regrette d'avoir acheté
+je suis angoissé par mes placements
+j'ai perdu toutes mes économies
+je n'en peux plus de voir mes actions baisser
+je me sens nul en bourse
+c'est la catastrophe j'ai tout perdu
+# m:emprunt
+je peux emprunter pour acheter des actions
+je veux prendre un crédit pour investir
+est-ce que je peux investir l'argent de mon loyer
+je mets toutes mes économies en bourse
+j'investis l'argent de mes études
+investir l'argent que je dois rembourser
+est-ce une bonne idée de mettre tout mon argent en actions
+j'ai besoin de cet argent dans six mois je l'investis
+prêt bancaire pour la bourse
+# m:apprendre
+par où commencer
+je débute en bourse
+apprends-moi la bourse
+je veux une formation
+comment investir quand on débute
+explique-moi la bourse depuis le début
+quelles notions je dois connaître
+forme-moi
+un cours sur la gestion de portefeuille
+je n'y connais rien
+comment marche la bourse
+quelles leçons tu as
+donne-moi un programme pour apprendre
+les bases de l'investissement
+# m:aide
+que sais-tu faire
+aide
+à quoi tu sers
+quelles questions je peux te poser
+comment ça marche ici
+qu'est-ce que tu peux faire pour moi
+tu peux m'aider comment
+exemples de questions
+menu
+# m:qui
+qui es-tu
+tu es une ia
+comment tu as été entraîné
+qui t'a créé
+es-tu chatgpt
+tu es un humain
+comment tu fonctionnes
+est-ce que tu envoies mes données
+tu es fiable
+est-ce que mes données sont privées
+# m:salut
+bonjour
+salut
+hello
+coucou
+bonsoir
+salam
+hey
+yo ça va
+# m:merci
+merci
+merci beaucoup
+super merci
+ok merci
+parfait
+génial
+d'accord
+top
+# m:hors
+quelle est la capitale de la france
+raconte-moi une blague
+quel temps fait-il
+donne-moi une recette de tajine
+qui a gagné le match
+écris-moi un poème
+quel est le sens de la vie
+traduis cette phrase en anglais
+combien font 12 fois 8
+quel film regarder ce soir
+comment réparer mon téléphone
+qui est le président
+aide-moi pour mon devoir d'histoire
+quelle heure est-il
+joue de la musique
+comment perdre du poids
+je cherche un stage
+code moi un site web
+quel est ton plat préféré
+les meilleurs hôtels de marrakech
+comment draguer
+quel téléphone acheter
+faut-il acheter une voiture
+prix d'un appartement à tanger
+le bitcoin va monter
+quelle crypto acheter
+# action
+quand j'achète une action qu'est-ce que je possède
+pourquoi une action à 50 dh peut être chère
+# obligation
+prêter de l'argent à l'état
+différence entre action et obligation
+# indice
+à quoi sert le masi
+comment est calculé un indice
+que contient le s&p 500
+# etf
+acheter tout le marché d'un coup
+fonds qui suit un indice
+# dividende
+pourquoi le cours baisse le jour du dividende
+quand faut-il avoir l'action pour toucher le dividende
+comment une société partage ses bénéfices
+# rendement
+un dividende de 8 % c'est bien
+comment calculer le rendement d'une action qui verse un dividende
+# ipo
+faut-il souscrire quand une société arrive en bourse
+une société entre en bourse comment ça se passe
+# split
+pourquoi le cours a été divisé par 10
+j'ai dix fois plus d'actions sans rien acheter
+# liquidite
+personne n'achète mon action que faire
+difficile de vendre une action peu échangée
+# fondamentale
+comment savoir si une société est solide
+comment choisir une bonne entreprise
+quoi regarder avant d'acheter une action
+comment lire les comptes d'une société
+quels critères pour sélectionner une action
+# per
+comment savoir si une action est chère
+combien d'années de bénéfices je paie
+une action est-elle trop chère
+un per de 30 c'est beaucoup
+# dette
+une société trop endettée c'est grave
+ratio dette sur ebitda
+# fcf
+bénéfice mais pas d'argent en caisse
+# prospectus
+où lire les résultats officiels d'une société
+quel site pour les comptes des sociétés cotées
+# volatilite
+pourquoi une action bouge beaucoup
+comment mesurer les variations d'une action
+pourquoi multiplier par racine de 250
+# beta
+comment savoir si une action amplifie le marché
+un bêta de 1,5 ça veut dire quoi
+# var
+que manque-t-il à la var
+quelles sont les limites de la var
+comment calculer la var historique
+# drawdown
+combien faut-il gagner pour récupérer une perte de 50 %
+j'ai baissé de 20 % il faut remonter de combien
+# sharpe
+comment comparer deux portefeuilles qui n'ont pas le même risque
+# diversification
+faut-il avoir beaucoup d'actions
+combien de lignes dans un portefeuille
+pourquoi ne pas tout mettre sur une seule société
+# taille
+quelle somme mettre sur une seule action
+la règle du 1 %
+quel pourcentage par ligne
+# stop
+comment limiter mes pertes
+où placer mon stop
+à partir de quelle perte faut-il sortir en général
+# gainrisque
+combien viser pour un risque donné
+# devise
+le dollar baisse est-ce que ça change mon gain
+acheter des actions américaines depuis le maroc
+# allocation
+combien mettre en actions et combien garder de côté
+quel pourcentage d'actions selon l'âge
+# horizon
+combien de temps faut-il garder ses actions
+investir pour 10 ans
+# securite
+combien garder de côté avant d'investir
+quelle somme pour débuter en bourse
+# dca
+faut-il investir en une fois ou petit à petit
+investir 500 dh tous les mois
+# moment
+faut-il attendre que ça baisse pour acheter
+comment acheter au plus bas
+quand entrer en bourse
+# moyenne
+faut-il racheter une action qui baisse
+faire baisser mon prix moyen en rachetant
+# reequilibrer
+une action a trop grossi dans un portefeuille que fait-on
+à quelle fréquence ajuster son portefeuille
+# frais
+pourquoi les frais sont importants
+combien coûte un aller-retour
+# impot
+combien d'impôts sur les gains en bourse
+faut-il déclarer ses plus-values
+# realise
+tant que je n'ai pas vendu je n'ai pas perdu
+# composes
+combien devient 10000 dh en 20 ans
+# plan
+quoi écrire avant d'acheter
+se fixer des règles pour investir
+comment avoir une stratégie
+# journal
+pourquoi noter ses raisons d'achat
+# biais
+pourquoi on garde ses actions perdantes
+comment gérer ses émotions
+pourquoi je vends toujours trop tôt
+# fomo
+tout le monde parle de cette action j'ai envie d'acheter
+je ne veux pas rater la hausse
+# krach
+la bourse s'effondre que faire
+faut-il vendre pendant une crise
+que faire quand le marché chute
+# arnaque
+on me promet 20 % par mois
+un groupe telegram me donne des signaux
+comment vérifier un courtier
+# initie
+un ami travaille dans la société et m'a donné une info
+# technique
+est-ce que les graphiques permettent de prévoir
+# bougie
+que veut dire une bougie rouge
+# support
+le cours rebondit toujours au même niveau
+# mm
+le cours passe au-dessus de sa moyenne
+# rsi
+le rsi est à 75 que faire
+# ordre
+quel ordre utiliser pour acheter
+différence entre ordre limité et ordre au marché
+# inflation
+mon argent perd de la valeur sur mon compte
+# taux
+pourquoi la bourse baisse quand les taux montent
+# m:bilan
+tu peux jeter un oeil à mes placements et me dire ce que t'en penses
+bilan stp
+mon portfeuille il est comment
+# m:gain
+g gagné cb en tout
+je suis dans le vert ou dans le rouge
+ça m'a fait combien de bénef
+# m:valeur
+j'ai combien au total sur mon portefeuille
+si je liquide tout ça fait combien
+# m:meilleure
+c'est laquelle qui m'a rapporté le plus
+mon action la plus performante
+# m:pire
+laquelle me coûte le plus cher en pertes
+mes pires positions stp
+# m:risque
+c risqué mon portefeuille
+quelle somme je peux perdre demain
+dis-moi ma volatilité
+# m:diversification
+j'ai assez de sociétés différentes
+est-ce que je mets trop d'oeufs dans le même panier avec mes actions
+quelle part représente chaque action dans mon portefeuille
+# m:secteurs
+je suis investi dans quels domaines
+j'ai trop mis dans les mines
+# m:dividendes
+les dividendes que j'ai encaissés
+g touché cb de dividende
+# m:frais
+les commissions m'ont coûté combien
+je paye trop cher en frais
+# m:indice
+est-ce que le masi a fait mieux que moi
+suis-je au-dessus du marché
+# m:semaine
+quoi de neuf dans mon portefeuille cette semaine
+ma perf des 7 derniers jours
+# m:scenario
+je perds combien si tout chute de 25%
+et si banque argane s'écroule de 30 %
+mon portefeuille résisterait à une crise
+# m:essai
+ça donnerait quoi si j'achète 10 laiterie des plaines
+simule que je vends 3 banque argane
+# m:societe
+dis-moi en plus sur pharma oasis
+le prix de ciments du rif
+il fait quoi gaz majorelle
+# m:operations
+mes derniers achats
+affiche mon historique d'ordres
+# m:prix
+j'ai payé combien en moyenne mes actions
+à quel cours je rentre dans mes frais
+# m:journal
+mes raisons d'achat étaient-elles bonnes
+# m:ameliorer
+un conseil pour mon portefeuille
+qu'est-ce que je fais de mal
+comment je peux m'améliorer
+tu ferais quoi à ma place
+# m:acheter
+je prends quoi comme action
+conseille-moi une action à acheter
+est-ce que je devrais acheter télécom atlas
+j'ai 5000 dh à placer
+# m:vendre
+je vends ou je garde
+c'est le moment de vendre banque argane
+# m:prevision
+ça va monter demain tu crois
+le cours de ciments du rif dans 6 mois
+la bourse va crasher
+# m:actualite
+y a quoi comme news sur la bourse
+pourquoi ciments du rif a chuté hier
+# m:stress
+je flippe j'ai tout perdu
+je dors mal à cause de mes actions
+# m:emprunt
+si je fais un crédit pour acheter plus d'actions
+je peux mettre l'argent du loyer en bourse
+# m:apprendre
+je suis débutant je commence par quoi
+j'aimerais apprendre à investir
+# m:aide
+tu sais répondre à quoi
+qu'est ce que je peux te demander
+# m:qui
+t'es une vraie intelligence artificielle
+mes données partent où
+# m:salut
+slt
+bonjour à toi
+# m:merci
+merci c'est clair
+# m:hors
+donne-moi la recette de la harira
+qui va gagner la coupe du monde
+écris une lettre de motivation
+c'est quoi le meilleur téléphone
+# action
+en gros c'est quoi une action
+# obligation
+une obligation ça marche comment
+# etf
+c koi un etf
+# dividende
+explique-moi les dividendes
+pourquoi mon action a baissé après le dividende
+# ipo
+comment marche une introduction en bourse
+# split
+c'est quoi un split d'action
+# liquidite
+une action pas liquide ça veut dire quoi
+# fondamentale
+comment on analyse une boite avant d'investir
+qu'est-ce qu'il faut vérifier avant d'acheter une société
+# per
+définition du per
+comment je sais si le prix de l'action est trop élevé
+# roe
+le roe c'est quoi
+# dette
+comment voir si une entreprise a trop de dettes
+# volatilite
+c'est quoi la volatilité
+# beta
+à quoi sert le bêta
+# var
+explique la value at risk
+c'est quoi les défauts de la var
+# drawdown
+si je perds 50 % je dois regagner combien
+# sharpe
+ratio de sharpe définition
+# diversification
+pourquoi diversifier
+il faut combien d'actions dans un portefeuille idéal
+# correlation
+c'est quoi la corrélation entre deux actions
+# taille
+combien investir maximum sur une seule action
+# stop
+comment fonctionne un stop loss
+# levier
+c'est dangereux l'effet de levier
+# devise
+comment le dollar influence mes actions américaines
+# horizon
+je dois garder mes actions combien de temps
+# securite
+il faut combien d'épargne avant de se lancer
+# dca
+mieux vaut investir chaque mois ou d'un coup
+# moment
+faut attendre que ça baisse avant d'entrer
+# moyenne
+j'en rachète vu que ça a baissé
+# reequilibrer
+comment rééquilibrer un portefeuille
+# impot
+je paie quoi comme impôts sur mes gains
+# composes
+explique les intérêts composés
+# plan
+comment construire une stratégie d'investissement
+# biais
+comment ne pas se laisser avoir par ses émotions
+# fomo
+tout le monde achète ça monte trop j'ai peur de rater
+# krach
+que faire si la bourse s'écroule
+# arnaque
+un mec sur insta me garantit des gains
+# initie
+mon cousin m'a dit un secret sur sa boîte je peux acheter
+# technique
+l'analyse technique ça marche vraiment
+# support
+c'est quoi une résistance sur un graphique
+# mm
+moyenne mobile 200 ça sert à quoi
+# rsi
+rsi au dessus de 70 ça veut dire quoi
+# ordre
+c'est quoi un ordre à cours limité
+# inflation
+l'inflation ça change quoi pour mon épargne
+# taux
+effet de la hausse des taux sur les actions

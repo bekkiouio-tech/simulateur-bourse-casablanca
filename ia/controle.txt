@@ -1,0 +1,208 @@
+# Questions de contrôle : le modèle ne les voit jamais pendant l'apprentissage
+# m:bilan
+dis moi franchement ce que tu vois dans mon portefeuille
+globalement je m'en sors comment avec mes actions
+un petit check up de mes placements
+# m:gain
+en vrai j'ai gagné de l'argent ou pas
+au final je suis à plus combien
+kombien jé gagné depuis le debut
+# m:valeur
+aujourd'hui mon portefeuille est à combien
+la somme totale de ce que je possède en bourse
+# m:meilleure
+quel achat a été mon meilleur coup
+laquelle je dois remercier pour mes gains
+# m:pire
+y a une action qui me tire vers le bas laquelle
+mon plus mauvais achat c'est lequel
+# m:risque
+si demain ça tourne mal je perds jusqu'à combien
+mon portefeuille bouge beaucoup ou il est calme
+c quoi ma var
+# m:diversification
+j'ai que 5 actions c'est pas un peu juste
+est-ce que tout repose sur une seule boite chez moi
+# m:secteurs
+j'ai pas mis trop d'argent dans les banques par hasard
+la part de chaque secteur svp
+# m:dividendes
+mes actions m'ont versé quoi comme dividendes
+j'ai eu des dividendes ou pas encore
+# m:frais
+la banque m'a pris combien sur mes ordres
+ça m'a coûté cher en commissions tout ça
+# m:indice
+un simple fonds masi aurait fait mieux que moi non
+je me compare comment au marché
+# m:semaine
+raconte ma semaine en bourse
+depuis vendredi dernier j'ai gagné ou perdu
+# m:scenario
+admettons que la bourse dégringole de 35 %
+combien il me reste si tout est divisé par deux
+et si telecom atlas prend 12 %
+# m:essai
+si je rajoute 20 pharma oasis ça change mon risque
+imagine que je vende 5 banque argane
+# m:societe
+t'as des chiffres sur mutuelle safran
+ça cote à combien huileries zitoun
+banque sirocco elle en est où
+# m:operations
+remontre-moi ce que j'ai acheté et vendu
+c'était quand mon dernier achat déjà
+# m:prix
+je suis entré à combien en moyenne sur mes titres
+il faut que ça monte jusqu'où pour que je sois remboursé
+# m:journal
+est-ce que mes raisons d'acheter tiennent toujours
+pour quelle raison j'avais pris ports du détroit déjà
+# m:ameliorer
+sois honnête qu'est-ce que je dois corriger
+je veux un portefeuille plus solide je fais comment
+t'as un conseil à me donner sur ma gestion
+comment prendre moins de risques avec ce que j'ai
+# m:acheter
+tu me conseilles d'acheter quoi avec 2000 dirhams
+gaz majorelle j'en prends ou pas
+quelle boite est la plus prometteuse
+file moi un tuyau
+# m:vendre
+je me débarrasse de mines d'ourika ou pas
+ça a bien monté je prends mes gains
+# m:prevision
+à ton avis le masi finit l'année à combien
+est ce que argane va remonter
+dans 2 ans j'aurai combien
+# m:actualite
+il s'est passé quoi en bourse aujourd'hui
+c'est quoi la raison de la chute de sucreries du gharb hier
+# m:stress
+je suis au bout du rouleau j'ai perdu tout ce que j'avais
+ça me ronge ces pertes j'en dors plus
+# m:emprunt
+mon oncle me prête de l'argent pour jouer en bourse
+j'ai mis l'argent de la fac en actions
+# m:apprendre
+je pars de zéro tu peux me former
+tu peux m'expliquer comment on investit étape par étape
+# m:aide
+t'es capable de faire quoi
+j'ai besoin d'aide pour utiliser l'app
+# m:qui
+c'est une vraie personne qui me répond
+est-ce que tu gardes ce que je t'écris
+# m:salut
+cc ça va
+salam labas
+# m:merci
+nickel merci à toi
+ok j'ai compris
+# m:hors
+tu peux faire mes devoirs de maths
+c'est qui le meilleur joueur du monde
+recette pour faire du pain
+ça vaut le coup d'acheter une maison
+# action
+si j'achète une action je deviens propriétaire de quoi
+# obligation
+c'est mieux des obligations ou des actions
+# indice
+le masi il regroupe quoi exactement
+# etf
+un tracker c'est quoi l'intérêt
+# dividende
+une boite est obligée de verser un dividende
+# rendement
+6 % de rendement sur le dividende c'est bien ou trop beau
+# ipo
+une boite va entrer en bourse je souscris comment
+# split
+ils ont divisé l'action par 5 j'ai perdu de l'argent
+# liquidite
+y a presque pas d'échanges sur cette action c'est grave
+# fondamentale
+je regarde quoi dans les comptes avant de choisir une boite
+# per
+un p/e de 25 ça veut dire que c'est cher
+# bpa
+le bénéfice par action il sert à quoi
+# roe
+c'est quoi un bon roe
+# marge
+une marge nette de 5 % c'est faible
+# dette
+une entreprise endettée faut l'éviter
+# volatilite
+volatilité et risque c'est pareil
+# beta
+un beta négatif ça existe
+# var
+la var elle se calcule comment
+# es
+et si la perte dépasse la var on perd combien en moyenne
+# drawdown
+après une chute de 40 % il faut combien pour revenir au départ
+# sharpe
+un sharpe de 1 c'est bien
+# correlation
+deux actions qui montent toujours en même temps ça s'appelle comment
+# diversification
+au bout de combien d'actions on est protégé
+# taille
+je mets 30 % de mon argent sur une action c'est trop
+# stop
+je mets un stop à combien en dessous du prix
+# levier
+les cfd avec levier x10 t'en penses quoi
+# short
+on peut gagner quand une action baisse
+# devise
+si le dollar chute mes actions us valent moins
+# allocation
+50 % actions 50 % obligations c'est bien comme partage
+# horizon
+j'ai 21 ans je peux investir sur combien d'années
+# securite
+faut avoir combien sur son compte avant d'investir
+# dca
+mettre 300 dh par mois en bourse c'est une bonne méthode
+# moment
+j'attends une baisse ou j'y vais maintenant
+# moyenne
+mon action a chuté j'en rachète pour baisser ma moyenne
+# reequilibrer
+une ligne est passée de 10 à 30 % de mon portefeuille je dois rééquilibrer
+# impot
+l'état prend combien sur les plus-values
+# realise
+c'est quoi la différence entre latent et réalisé
+# composes
+c'est quoi l'effet boule de neige en bourse
+# plan
+il me faut une stratégie claire avant d'acheter
+# biais
+pourquoi c'est si dur de couper une perte
+# fomo
+mes potes gagnent tous avec cette action je veux en être
+# krach
+en cas de krach on fait quoi
+# arnaque
+on me propose un robot qui gagne à tous les coups
+# initie
+j'ai eu une info pas encore publique sur une société
+# technique
+lire les graphiques ça sert vraiment à quelque chose
+# support
+comment on trace une résistance
+# mm
+c'est quoi la mm200
+# rsi
+rsi à 25 c'est un signal d'achat
+# ordre
+je mets un ordre limité ou au marché
+# inflation
+pourquoi laisser son argent dormir c'est mauvais
+# taux
+si bank al maghrib monte son taux ça fait quoi à la bourse

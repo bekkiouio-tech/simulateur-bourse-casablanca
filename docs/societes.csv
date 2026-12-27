@@ -1,0 +1,25 @@
+ticker,nom,secteur,debut,titres
+ARG,Banque Argane,Banques,2023-09-13,200000000
+SIR,Banque Sirocco,Banques,2023-09-13,90000000
+CRD,Crédit Boréal,Banques,2023-09-13,14000000
+TEL,Télécom Atlas,Télécommunications,2023-09-13,850000000
+CIM,Ciments du Rif,Matériaux,2023-09-13,23000000
+OUR,Mines d’Ourika,Mines,2023-09-13,100000000
+ZAG,Mines de Zagora,Mines,2023-09-13,2000000
+PRT,Ports du Détroit,Transport,2023-09-13,73000000
+SUC,Sucreries du Gharb,Agroalimentaire,2023-09-13,94000000
+HUI,Huileries Zitoun,Agroalimentaire,2023-09-13,9000000
+LAI,Laiterie des Plaines,Agroalimentaire,2023-09-13,5000000
+CLN,Cliniques Tafoukt,Santé,2023-09-13,13000000
+PHA,Pharma Oasis,Santé,2023-09-13,36000000
+LOG,Logis Médina,Immobilier,2023-09-13,400000000
+RIA,Riads et Jardins,Immobilier,2023-09-13,26000000
+FON,Foncière Kasbah,Immobilier,2023-09-13,12000000
+ELE,Électricité du Souss,Énergie,2023-09-13,23000000
+GAZ,Gaz Majorelle,Énergie,2023-09-13,3000000
+ASS,Assurances Nejma,Assurances,2023-09-13,3500000
+SEC,Mutuelle Safran,Assurances,2023-09-13,4000000
+DIG,Digital Casbah,Technologie,2023-09-13,7000000
+MON,Monétique Zellige,Technologie,2023-09-13,8000000
+BTP,Travaux du Bouregreg,Construction,2024-05-20,32000000
+MAG,Magasins Tinghir,Distribution,2025-06-16,29000000

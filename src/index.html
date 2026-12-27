@@ -1,0 +1,772 @@
+<!doctype html>
+<html lang="fr">
+  <head>
+    <meta charset="utf-8" />
+    <title>Simulateur Bourse de Casablanca (démonstration)</title>
+    <link rel="stylesheet" href="style.css" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <link
+      rel="stylesheet"
+      href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@300;500&family=Inter:wght@400;600&display=swap"
+    />
+  </head>
+  <body>
+    <p id="demo-bandeau">Démonstration : toutes les sociétés et tous les cours sont inventés.</p>
+    <div class="nv">
+      <nav role="tablist" aria-label="Sections">
+        <button role="tab" id="t-real" aria-controls="p-real">Portefeuille</button
+        ><button role="tab" id="t-etude" aria-controls="p-etude">Marché</button
+        ><button role="tab" id="t-sim" aria-controls="sub">Simulation</button>
+      </nav>
+      <div id="mks" class="seg" role="group" aria-label="Bourse affichée">
+        <button data-mk="ma" aria-pressed="true">Casablanca</button
+        ><button data-mk="us" aria-pressed="false">USA</button
+        ><button data-mk="all" aria-pressed="false" hidden>Les deux</button>
+      </div>
+      <button
+        id="t-info"
+        aria-pressed="false"
+        aria-label="Aide et informations"
+        title="Aide et informations"
+      >
+        ?</button
+      ><button id="asbt" class="pri" aria-controls="as">Assistant</button>
+    </div>
+    <header>
+      <div id="rtop">
+        <div>
+          <h1>Mon vrai portefeuille</h1>
+          <div class="big num" id="rval"></div>
+          <div id="rperf" class="s"></div>
+          <div id="rtx"></div>
+        </div>
+        <div class="rsg">
+          <div class="seg" id="cus" role="group" aria-label="Devise">
+            <button data-cu="MAD">DH</button><button data-cu="USD">$</button
+            ><button data-cu="EUR">€</button>
+          </div>
+          <div class="seg"><button id="rg-g">Gain</button><button id="rg-v">Valeur</button></div>
+        </div>
+      </div>
+      <div class="top">
+        <h1 id="simt">Simulation avec de l’argent fictif</h1>
+        <div class="big num" id="val">100 000 DH</div>
+        <div id="perf" class="s">Chargement des cours…</div>
+      </div>
+      <div class="bar" role="toolbar" aria-label="Réglages du graphique">
+        <select id="sym" aria-label="Graphique affiché">
+          <option value="@">Ma simulation</option></select
+        ><i></i> <button data-tf="D" title="Une bougie par jour">Jour</button
+        ><button data-tf="W" title="Une bougie par semaine">Sem.</button
+        ><button data-tf="M" title="Une bougie par mois">Mois</button
+        ><button data-tf="Y" title="Une bougie par an">An</button><i></i>
+        <button data-kd="c">
+          <svg width="18" height="18" viewBox="0 0 18 18" fill="currentColor" aria-hidden="true">
+            <path d="M5 1h1v3h2v9H6v4H5v-4H3V4h2zM12 3h1v3h2v6h-2v3h-1v-3h-2V6h2z" /></svg
+          >Bougies</button
+        ><button data-kd="l">
+          <svg
+            width="18"
+            height="18"
+            viewBox="0 0 18 18"
+            fill="none"
+            stroke="currentColor"
+            stroke-width="1.6"
+            aria-hidden="true"
+          >
+            <path d="M1 13l5-6 4 4 7-8" /></svg
+          >Courbe</button
+        ><i id="sepm"></i><button id="c1" title="Comparer au MASI">MASI</button
+        ><button id="c2" title="Comparer au MASI 20">MASI 20</button
+        ><span class="et"
+          ><button id="desb" aria-pressed="false">Dessiner</button
+          ><button id="indb" aria-expanded="false" aria-controls="indm">Indicateurs</button
+          ><button id="winb" aria-expanded="false" aria-controls="winm">Fenêtres</button
+          ><button id="fsb">Plein écran</button><button id="simb">Vue complète</button></span
+        >
+      </div>
+      <div id="indw">
+        <div id="indm" hidden></div>
+        <div id="winm" hidden></div>
+      </div>
+      <div id="ws">
+        <section class="win" id="w-graph" aria-label="Graphique">
+          <div class="wt">
+            <h2>Graphique</h2>
+            <em></em
+            ><button
+              data-wa="m"
+              aria-label="Taille et place de la fenêtre Graphique"
+              title="Taille et place"
+            >
+              ⋯</button
+            ><button data-wa="x" aria-label="Cacher la fenêtre Graphique" title="Cacher">×</button>
+          </div>
+          <div class="wg">
+            <div id="tools" role="toolbar" aria-label="Outils de dessin"></div>
+            <div id="box">
+              <div id="leg"></div>
+              <div id="dtb" role="toolbar" aria-label="Dessin sélectionné" hidden></div>
+              <div
+                id="chart"
+                role="img"
+                aria-label="Graphique de l’évolution, en bougies ou en courbe"
+              ></div>
+            </div>
+          </div>
+          <i class="wz" title="Tirer pour changer la taille"></i>
+        </section>
+        <section class="win" id="w-val" aria-label="Valeurs">
+          <div class="wt">
+            <h2>Valeurs</h2>
+            <em></em
+            ><button
+              data-wa="m"
+              aria-label="Taille et place de la fenêtre Valeurs"
+              title="Taille et place"
+            >
+              ⋯</button
+            ><button data-wa="x" aria-label="Cacher la fenêtre Valeurs" title="Cacher">×</button>
+          </div>
+          <div class="wb">
+            <div class="wf">
+              <input
+                id="wq"
+                type="search"
+                placeholder="Chercher"
+                aria-label="Chercher une valeur"
+              /><select id="wo" aria-label="Trier">
+                <option value="n">A à Z</option>
+                <option value="h">Hausses</option>
+                <option value="b">Baisses</option>
+              </select>
+            </div>
+            <div id="wl"></div>
+            <div id="wall"></div>
+          </div>
+          <i class="wz" title="Tirer pour changer la taille"></i>
+        </section>
+        <section class="win" id="w-cours" aria-label="Cours">
+          <div class="wt">
+            <h2>Cours</h2>
+            <em></em
+            ><button
+              data-wa="m"
+              aria-label="Taille et place de la fenêtre Cours"
+              title="Taille et place"
+            >
+              ⋯</button
+            ><button data-wa="x" aria-label="Cacher la fenêtre Cours" title="Cacher">×</button>
+          </div>
+          <div class="wb" id="fi"></div>
+          <i class="wz" title="Tirer pour changer la taille"></i>
+        </section>
+
+        <section class="win" id="w-chif" aria-label="Chiffres clés">
+          <div class="wt">
+            <h2>Chiffres clés</h2>
+            <em></em
+            ><button
+              data-wa="m"
+              aria-label="Taille et place de la fenêtre Chiffres clés"
+              title="Taille et place"
+            >
+              ⋯</button
+            ><button data-wa="x" aria-label="Cacher la fenêtre Chiffres clés" title="Cacher">
+              ×
+            </button>
+          </div>
+          <div class="wb" id="b-chif"></div>
+          <i class="wz" title="Tirer pour changer la taille"></i>
+        </section>
+        <section class="win" id="w-pub" aria-label="Publications">
+          <div class="wt">
+            <h2>Publications</h2>
+            <em></em
+            ><button
+              data-wa="m"
+              aria-label="Taille et place de la fenêtre Publications"
+              title="Taille et place"
+            >
+              ⋯</button
+            ><button data-wa="x" aria-label="Cacher la fenêtre Publications" title="Cacher">
+              ×
+            </button>
+          </div>
+          <div class="wb" id="b-pub"></div>
+          <i class="wz" title="Tirer pour changer la taille"></i>
+        </section>
+        <section class="win" id="w-soc" aria-label="Société">
+          <div class="wt">
+            <h2>Société</h2>
+            <em></em
+            ><button
+              data-wa="m"
+              aria-label="Taille et place de la fenêtre Société"
+              title="Taille et place"
+            >
+              ⋯</button
+            ><button data-wa="x" aria-label="Cacher la fenêtre Société" title="Cacher">×</button>
+          </div>
+          <div class="wb" id="b-soc"></div>
+          <i class="wz" title="Tirer pour changer la taille"></i>
+        </section>
+        <section class="win" id="w-act" aria-label="Actionnaires">
+          <div class="wt">
+            <h2>Actionnaires</h2>
+            <em></em
+            ><button
+              data-wa="m"
+              aria-label="Taille et place de la fenêtre Actionnaires"
+              title="Taille et place"
+            >
+              ⋯</button
+            ><button data-wa="x" aria-label="Cacher la fenêtre Actionnaires" title="Cacher">
+              ×
+            </button>
+          </div>
+          <div class="wb" id="b-act"></div>
+          <i class="wz" title="Tirer pour changer la taille"></i>
+        </section>
+        <section class="win" id="w-div" aria-label="Dividendes">
+          <div class="wt">
+            <h2>Dividendes</h2>
+            <em></em
+            ><button
+              data-wa="m"
+              aria-label="Taille et place de la fenêtre Dividendes"
+              title="Taille et place"
+            >
+              ⋯</button
+            ><button data-wa="x" aria-label="Cacher la fenêtre Dividendes" title="Cacher">×</button>
+          </div>
+          <div class="wb" id="b-div"></div>
+          <i class="wz" title="Tirer pour changer la taille"></i>
+        </section>
+        <section class="win" id="w-pair" aria-label="Même secteur">
+          <div class="wt">
+            <h2>Même secteur</h2>
+            <em></em
+            ><button
+              data-wa="m"
+              aria-label="Taille et place de la fenêtre Même secteur"
+              title="Taille et place"
+            >
+              ⋯</button
+            ><button data-wa="x" aria-label="Cacher la fenêtre Même secteur" title="Cacher">
+              ×
+            </button>
+          </div>
+          <div class="wb" id="b-pair"></div>
+          <i class="wz" title="Tirer pour changer la taille"></i>
+        </section>
+        <section class="win" id="w-mar" aria-label="Vue du marché">
+          <div class="wt">
+            <h2>Vue du marché</h2>
+            <em></em
+            ><button
+              data-wa="m"
+              aria-label="Taille et place de la fenêtre Vue du marché"
+              title="Taille et place"
+            >
+              ⋯</button
+            ><button data-wa="x" aria-label="Cacher la fenêtre Vue du marché" title="Cacher">
+              ×
+            </button>
+          </div>
+          <div class="wb" id="s-mar"></div>
+          <i class="wz" title="Tirer pour changer la taille"></i>
+        </section>
+        <div id="wtab" class="seg" role="group" aria-label="Informations affichées"></div>
+      </div>
+      <div class="ctl">
+        <span class="s">Avancer de</span>
+        <div class="seg">
+          <button data-adv="1">1 jour</button><button data-adv="5">1 sem.</button
+          ><button data-adv="21">1 mois</button><button data-adv="250">1 an</button>
+        </div>
+        <button id="now">Aller au dernier jour</button><button id="reset">Réinitialiser</button>
+      </div>
+      <div id="msg" class="s" role="status"></div>
+    </header>
+
+    <div id="sub" role="tablist" aria-label="Simulation" hidden>
+      <button role="tab" id="t-port" aria-controls="p-port">Mes actions</button
+      ><button role="tab" id="t-act" aria-controls="p-act">Acheter et vendre</button
+      ><button role="tab" id="t-risk" aria-controls="p-risk">Risque</button
+      ><button role="tab" id="t-log" aria-controls="p-log">Historique</button>
+    </div>
+
+    <section role="tabpanel" id="p-port" aria-labelledby="t-port">
+      <div class="in">
+        <div id="empty">
+          <p>Tu n’as pas encore d’actions.</p>
+          <button class="pri" id="tomk">Choisir des actions</button
+          ><button id="demo">Charger un exemple</button>
+        </div>
+        <div id="full" hidden>
+          <div id="ring">
+            <div class="seg" role="group" aria-label="Regrouper" style="width: max-content">
+              <button id="byT">Par société</button><button id="byS">Par secteur</button>
+            </div>
+            <p class="warn" id="warn" hidden></p>
+            <div class="rep">
+              <svg
+                id="donut"
+                role="img"
+                aria-label="Répartition du portefeuille, détaillée dans la liste"
+              ></svg>
+              <div>
+                <div id="alloc"></div>
+                <button id="trade" hidden>Acheter ou vendre</button>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section role="tabpanel" id="p-act" aria-labelledby="t-act" hidden>
+      <div class="in mk">
+        <div>
+          <div class="fil">
+            <input
+              id="q"
+              type="search"
+              placeholder="Chercher"
+              aria-label="Chercher une société"
+            /><select id="sec" aria-label="Secteur"></select>
+          </div>
+          <div id="list"></div>
+        </div>
+        <div id="tk">
+          <h2 id="tn"></h2>
+          <div id="ti" class="s"></div>
+          <div class="qty">
+            <input
+              id="n"
+              type="number"
+              inputmode="numeric"
+              min="1"
+              step="1"
+              value="10"
+              aria-label="Nombre d’actions"
+            /><button id="max">Max</button>
+          </div>
+          <dl id="cost"></dl>
+          <p id="why" class="s l" role="status"></p>
+          <div class="two">
+            <button class="pri" id="buy">Acheter</button><button id="sell">Vendre</button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section role="tabpanel" id="p-real" aria-labelledby="t-real" hidden>
+      <div class="in">
+        <p id="rload" class="s" role="status" hidden></p>
+        <div id="rempty">
+          <h2 id="reh">Suis ton vrai portefeuille</h2>
+          <p id="rep">
+            Ajoute tes achats et tes ventes. L’app calcule tes gains, tes dividendes, ton risque, et
+            compare avec le MASI depuis ton premier achat.
+          </p>
+          <button class="pri" data-op="photo">Lire une photo ou un document</button
+          ><button data-op="add">Ajouter à la main</button
+          ><button id="exemple">Voir un exemple</button>
+          <p class="s">
+            Enregistré pour toi seul. L’app ne demande jamais tes identifiants de banque ou de
+            bourse.
+          </p>
+        </div>
+        <div class="warn" id="rban" role="status" hidden></div>
+        <div id="rfull" hidden>
+          <p id="rsem"></p>
+          <div id="rsum"></div>
+          <p class="warn" id="rwarn" hidden></p>
+          <div id="rhold"></div>
+          <div class="rh">
+            <h2>Mes opérations</h2>
+            <div>
+              <button class="pri" data-op="photo">Lire une photo ou un document</button
+              ><button data-op="add">Ajouter à la main</button>
+            </div>
+          </div>
+          <div id="rops"></div>
+          <button id="ropm" hidden></button>
+          <details id="rjou">
+            <summary id="jsum">Mon journal</summary>
+            <div id="rjl"></div>
+          </details>
+          <details id="rmore">
+            <summary>Année par année, frais et risque</summary>
+            <div class="rcol">
+              <div>
+                <h2>Année par année</h2>
+                <div id="ryr"></div>
+              </div>
+              <div>
+                <h2>Détails</h2>
+                <dl id="rdet"></dl>
+              </div>
+            </div>
+          </details>
+        </div>
+        <div class="rh">
+          <h2>Mes alertes</h2>
+          <div><button type="button" data-anew>Créer une alerte</button></div>
+        </div>
+        <div id="alist"></div>
+        <p class="s">
+          Vérifiées sur les cours de clôture. L’app te prévient, elle n’achète et ne vend rien.
+        </p>
+        <p class="s" id="rmsg" role="status"></p>
+      </div>
+    </section>
+    <section role="tabpanel" id="p-etude" aria-labelledby="t-etude" hidden>
+      <p class="s cpl">
+        <b>Fenêtres :</b> tire un titre pour déplacer, le coin en bas à droite pour agrandir, × pour
+        cacher. Le bouton « Fenêtres » les fait revenir. Sur téléphone, passe par « ⋯ ».
+      </p>
+      <p class="s tdes">
+        <b>Dessins :</b> choisis un outil, puis clique ou glisse sur le graphique. Clique sur un
+        dessin pour le déplacer ou le supprimer, double-clique pour ses réglages. Au clavier : Suppr
+        efface, Ctrl + Z annule, Échap revient au curseur.
+      </p>
+    </section>
+    <section role="tabpanel" id="p-risk" aria-labelledby="t-risk" hidden>
+      <div class="in risk" id="risk"></div>
+    </section>
+    <section role="tabpanel" id="p-log" aria-labelledby="t-log" hidden>
+      <div class="in">
+        <button id="undo">Annuler le dernier ordre</button>
+        <div id="log"></div>
+      </div>
+    </section>
+    <section role="tabpanel" id="p-info" aria-labelledby="t-info" hidden>
+      <div class="in">
+        <h2>L’app en bref</h2>
+        <p>
+          <b>Portefeuille :</b> tes vraies actions. Envoie une photo ou ton fichier Excel, et tu
+          vois ton gain, ton risque et la comparaison avec l’indice.
+        </p>
+        <p>
+          <b>Marché :</b> choisis une société pour voir son graphique, ses chiffres et ses
+          concurrentes. « Vue complète » affiche toutes les fenêtres.
+        </p>
+        <p>
+          <b>Simulation :</b> entraîne-toi avec de l’argent fictif, dans le passé puis dans un futur
+          tiré au hasard.
+        </p>
+        <p>
+          <b>Assistant :</b> pose tes questions sur ton portefeuille. Il explique, et c’est toi qui
+          décides.
+        </p>
+        <h2 style="margin-top: 32px">Comment c’est calculé</h2>
+        <p>
+          <b>Réel :</b> des cours inventés du 13 septembre 2023 au
+          <span class="ld">25 décembre 2026</span>, fabriqués par
+          <code>scripts/donnees-exemple.js</code>. Aucune société n’existe, et les niveaux du MASI
+          et des indices américains sont fictifs aussi.
+        </p>
+        <p>
+          <b>Mise à jour :</b> aucune dans cette démonstration. L’app sait recevoir de nouvelles
+          séances et refuse un cours qui bouge de plus de 10 % par séance.
+        </p>
+        <p>
+          <b>Graphique :</b> bougies avec ouverture, plus haut, plus bas, clôture et volume. Pour
+          ton portefeuille et le futur simulé, seule la valeur de fin de séance est connue : la
+          bougie du jour part de la veille. Dans ta partie, le graphique ne montre jamais la suite.
+          Il utilise <a href="https://www.tradingview.com/">Lightweight Charts de TradingView</a>.
+        </p>
+        <p>
+          <b>Portefeuille :</b> tes vraies opérations, au coût moyen pondéré, frais compris. Les
+          dividendes sont calculés d’après les dates et comptés nets d’impôt. La comparaison place
+          les mêmes montants, aux mêmes dates, dans le MASI avec dividendes bruts. À chaque vente,
+          elle en retire la même proportion. Les cours s’arrêtent au
+          <span class="ld">25 décembre 2026</span>. « Lire une photo ou un document » lit le fichier
+          dans ton navigateur avec Tesseract, puis compare chaque prix aux cours pour bien séparer
+          quantité et prix et repérer les frais.
+        </p>
+        <p>
+          <b>Marché :</b> cette partie est séparée de ta simulation et montre toujours les vrais
+          cours jusqu’au <span class="ld">25 décembre 2026</span>. Si ta partie est à une date
+          passée, tu y verras donc la suite. Les dessins sont enregistrés par société et suivent les
+          dates, même si tu changes de période. Les indicateurs se calculent sur la période
+          affichée. La capitalisation utilise le nombre d’actions actuel. La performance des
+          secteurs est une moyenne simple des sociétés.
+        </p>
+        <p><b>Fiches des sociétés :</b> inventées, comme les sociétés.</p>
+        <p>
+          <b>Bourse américaine :</b> 20 sociétés inventées. Les dividendes américains ne sont pas
+          comptés. Les frais sont estimés à 0,25 %, un niveau indicatif.
+        </p>
+        <p>
+          <b>Devises :</b> taux inventés, un par jour depuis le 2 mars 2024. Avant, l’app utilise
+          celui du 2 mars 2024. Chaque achat est converti au taux de son jour et la valeur actuelle
+          au dernier taux : l’écart apparaît dans « Dont effet du change ».
+        </p>
+        <p>
+          <b>Alertes :</b> l’app les vérifie sur les clôtures qu’elle reçoit. Un cours qui dépasse
+          ta limite puis revient dans la journée peut passer inaperçu.
+        </p>
+        <p>
+          <b>Semaine :</b> le gain des 7 derniers jours, sans compter l’argent ajouté ou retiré. Le
+          détail par action ne compte pas les dividendes.
+        </p>
+        <p>
+          <b>Assistant :</b> un petit modèle, entraîné pour cette app, reconnaît le sujet de ta
+          question. L’app répond ensuite avec tes chiffres et avec des leçons écrites à l’avance.
+          Tout se passe dans ton navigateur : rien n’est envoyé. Il ne discute pas librement, ne
+          connaît pas l’actualité, ne prédit pas les cours et ne dit pas quoi acheter.
+        </p>
+        <p>
+          <b>Dividendes :</b> inventés. Tu les reçois si tu avais l’action la veille du détachement.
+          L’app les verse ce jour-là.
+        </p>
+        <p>
+          <b>Impôt sur les dividendes :</b> déjà retiré, 15 % en 2023, 13,75 % en 2024, 12,5 % en
+          2025, 11,25 % en 2026, puis 10 %.
+        </p>
+        <p>
+          <b>Sociétés :</b> 24 au Maroc et 20 aux États-Unis, toutes inventées. Deux arrivent en
+          cours de route, comme à une vraie entrée en bourse.
+        </p>
+        <p>
+          <b>Corrections :</b> Mines d’Ourika a une division d’actions fictive (÷ 10) le 27 juillet
+          2026, pour montrer comment l’app corrige une opération plus ancienne.
+        </p>
+        <p>
+          <b>MASI et MASI 20 :</b> le nom est celui des indices de Casablanca, mais les niveaux
+          affichés sont inventés. Les courbes de comparaison comptent les dividendes, pour être
+          comparables à ton portefeuille.
+        </p>
+        <p>
+          <b>Futur simulé :</b> tirage au hasard, avec le bêta et la volatilité mesurés sur les 250
+          dernières séances réelles, et un rendement du MASI supposé à 7 % par an, dividendes
+          inclus. Les dividendes de 2026 y sont répétés chaque année. Ce n’est pas une prévision.
+        </p>
+        <p>
+          <b>Frais :</b> 0,99 % par ordre, un niveau indicatif. Impôt estimé à 15 % des gains
+          réalisés nets, affiché mais pas prélevé. Taux sans risque supposé : 2,5 %.
+        </p>
+        <p>Outil d’apprentissage. Il ne prédit rien et ne donne aucun conseil d’investissement.</p>
+      </div>
+    </section>
+
+    <aside id="as" role="dialog" aria-labelledby="ash" hidden>
+      <div class="ah">
+        <h2 id="ash">Assistant</h2>
+        <button type="button" id="asx" hidden>Effacer</button
+        ><button type="button" id="asz" aria-label="Fermer l’assistant">×</button>
+      </div>
+      <div class="seg" id="asw" role="group" aria-label="Portefeuille regardé">
+        <button type="button" data-aw="reel">Mon portefeuille</button
+        ><button type="button" data-aw="simu">Ma simulation</button>
+      </div>
+      <div id="asd">
+        <div id="asb"></div>
+        <div id="asl" aria-live="polite"></div>
+        <div id="asq"></div>
+      </div>
+      <form id="asf">
+        <textarea
+          id="asi"
+          rows="2"
+          maxlength="1500"
+          aria-label="Ta question"
+          placeholder="Pose ta question"
+        ></textarea
+        ><button class="pri" id="asg">Envoyer</button>
+        <p id="asp"></p>
+      </form>
+    </aside>
+    <dialog id="rg" aria-labelledby="rgt">
+      <form id="rgf">
+        <h2 id="rgt"></h2>
+        <div id="rgb"></div>
+        <div class="rgx">
+          <button type="button" id="rgd">Garder par défaut</button
+          ><button type="button" id="rgo">Remettre à zéro</button
+          ><button type="button" id="rgn">Annuler</button><button class="pri">Valider</button>
+        </div>
+      </form>
+    </dialog>
+    <dialog id="opd" aria-labelledby="opt">
+      <form id="opf">
+        <h2 id="opt"></h2>
+        <div class="two">
+          <div>
+            <label for="o-s">Opération</label
+            ><select id="o-s">
+              <option value="A">Achat</option>
+              <option value="V">Vente</option>
+            </select>
+          </div>
+          <div>
+            <label for="o-d">Date</label><input id="o-d" type="date" min="1990-01-01" required />
+          </div>
+        </div>
+        <label for="o-m">Bourse</label
+        ><select id="o-m">
+          <option value="ma">Casablanca, en dirhams</option>
+          <option value="us">USA (S&amp;P 500), en dollars</option></select
+        ><label for="o-t">Société</label
+        ><select id="o-t"></select>
+        <div class="two">
+          <div>
+            <label for="o-q">Quantité</label
+            ><input id="o-q" type="number" min="0.0001" step="any" inputmode="decimal" required />
+          </div>
+          <div>
+            <label for="o-p" id="o-pl">Prix par action, en DH</label
+            ><input id="o-p" type="number" min="0.0001" step="any" inputmode="decimal" required />
+          </div>
+        </div>
+        <label for="o-f" id="o-fl">Frais, en DH (vide : estimés à 0,99 %)</label
+        ><input id="o-f" type="number" min="0" step="any" inputmode="decimal" /><label for="o-n"
+          >Pourquoi ? (facultatif, pour ton journal)</label
+        ><textarea
+          id="o-n"
+          rows="2"
+          maxlength="300"
+          placeholder="Exemple : bons résultats du 3e trimestre"
+        ></textarea>
+        <div class="two">
+          <button type="button" id="o-no">Annuler</button><button class="pri">Enregistrer</button>
+        </div>
+        <button type="button" id="o-del" class="l">Supprimer cette opération</button>
+      </form>
+    </dialog>
+    <dialog id="ald" aria-labelledby="alt">
+      <form id="alf">
+        <h2 id="alt">Nouvelle alerte</h2>
+        <label for="a-m">Bourse</label
+        ><select id="a-m">
+          <option value="ma">Casablanca</option>
+          <option value="us">USA (S&amp;P 500)</option></select
+        ><label for="a-t">Société</label
+        ><select id="a-t"></select
+        ><label for="a-k">Préviens-moi si le cours</label
+        ><select id="a-k">
+          <option value="b">passe sous une limite</option>
+          <option value="h">passe au-dessus d’une limite</option>
+          <option value="j">bouge beaucoup en un jour</option></select
+        ><label for="a-v" id="a-vl">Limite, en DH</label
+        ><input id="a-v" type="number" min="0.01" step="any" inputmode="decimal" required />
+        <p class="s" id="a-s" role="status"></p>
+        <div class="two">
+          <button type="button" id="a-no">Annuler</button><button class="pri">Créer</button>
+        </div>
+      </form>
+    </dialog>
+    <dialog id="phd" aria-labelledby="phh">
+      <h2 id="phh">Lire une photo ou un document</h2>
+      <div id="ph-info">
+        <h3>À savoir avant de commencer</h3>
+        <ul>
+          <li>
+            <b>Relis toujours :</b> la lecture peut confondre un chiffre. Rien n’est ajouté sans ta
+            validation.
+          </li>
+          <li>
+            <b>Tes données :</b> la photo est lue sur ton appareil. Elle n’est envoyée nulle part et
+            l’app ne la garde pas.
+          </li>
+          <li>
+            <b>Pour bien lire :</b> choisis une capture d’écran nette et droite, où l’on voit la
+            société, la quantité, le prix et la date.
+          </li>
+          <li>
+            <b>La première fois :</b> l’app télécharge le lecteur Tesseract, quelques mégaoctets.
+          </li>
+        </ul>
+        <label class="ck"><input type="checkbox" id="phno" />Ne plus afficher ce message</label>
+        <div class="two">
+          <button type="button" data-phx>Annuler</button
+          ><button type="button" class="pri" id="phin">J’ai compris</button>
+        </div>
+      </div>
+      <div id="ph-pick" hidden>
+        <p class="s">
+          Capture de l’app de ta banque, avis d’opéré, relevé ou fichier Excel.
+          <button type="button" id="phq">À savoir</button>
+        </p>
+        <label for="ph-m">Bourse de ces opérations</label
+        ><select id="ph-m">
+          <option value="ma">Casablanca</option>
+          <option value="us">USA (S&amp;P 500)</option></select
+        ><label class="drop"
+          ><span
+            >Choisir, coller ou déposer un fichier<small class="s"
+              >Photo, PDF, Excel, CSV ou Word</small
+            ></span
+          ><input type="file" id="phi" accept="image/*,.pdf,.xlsx,.xls,.csv,.txt,.docx" multiple
+        /></label>
+        <div id="pht"></div>
+        <div class="two">
+          <button type="button" data-phx>Annuler</button
+          ><button type="button" class="pri" id="phgo" disabled>Lire</button>
+        </div>
+      </div>
+      <div id="ph-wait" hidden>
+        <p>Lecture du fichier…</p>
+        <progress></progress>
+        <p class="s">Quelques secondes par photo. La première lecture est plus longue.</p>
+        <button type="button" data-phx>Annuler</button>
+      </div>
+      <div id="ph-rev" hidden>
+        <p class="s">Vérifie chaque ligne avant d’ajouter : la lecture peut se tromper.</p>
+        <div class="warn" id="phn" hidden></div>
+        <div id="phl"></div>
+        <p class="s l" id="phc"></p>
+        <label class="ck"
+          ><input type="checkbox" id="phrep" />Remplacer mes opérations actuelles de cette
+          bourse</label
+        >
+        <div class="two">
+          <button type="button" data-phx>Annuler</button
+          ><button type="button" class="pri" id="phok">Ajouter</button>
+        </div>
+      </div>
+      <p class="s l" id="phs" role="status"></p>
+    </dialog>
+    <dialog id="txd" aria-labelledby="txl">
+      <form id="txf">
+        <label for="txi" id="txl">Texte à afficher</label
+        ><input id="txi" maxlength="80" autocomplete="off" /><button class="pri">Valider</button>
+      </form>
+    </dialog>
+    <dialog id="dlg" aria-labelledby="dh">
+      <form id="new">
+        <h2 id="dh">Nouveau départ</h2>
+        <label for="cap" id="capl">Montant de départ, en dirhams</label
+        ><input
+          id="cap"
+          type="number"
+          inputmode="numeric"
+          min="1000"
+          max="100000000"
+          step="1"
+          value="100000"
+          required
+        />
+        <div class="chips">
+          <button type="button" data-cap="10000">10 000</button
+          ><button type="button" data-cap="50000">50 000</button
+          ><button type="button" data-cap="100000">100 000</button
+          ><button type="button" data-cap="500000">500 000</button>
+        </div>
+        <label for="start">Date de début</label><input type="date" id="start" required />
+        <p class="s" id="lose">Ta partie actuelle sera effacée.</p>
+        <div class="two">
+          <button type="button" id="cancel">Annuler</button
+          ><button class="pri" id="okr">Réinitialiser</button>
+        </div>
+      </form>
+    </dialog>
+
+    <script src="https://cdn.jsdelivr.net/npm/lightweight-charts@4.2.3/dist/lightweight-charts.standalone.production.js"></script>
+    <script src="app.js"></script>
+  </body>
+</html>

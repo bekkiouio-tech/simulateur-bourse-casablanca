@@ -1,0 +1,169 @@
+# Phrases à variantes : (a|b|c) choisit un des morceaux, un morceau vide est permis
+# m:bilan
+(fais|fais-moi|donne-moi|je veux|montre-moi) (un|le) (bilan|résumé|point|diagnostic|état|audit) (|complet|rapide|général) (de mon portefeuille|de mes placements|de mes positions|sur ma situation|)
+(que penses-tu|tu penses quoi|ton avis|qu'est-ce que tu penses) (de|sur) (mon portefeuille|mes placements|ce que j'ai acheté|ma situation|mes choix)
+(analyse|regarde|examine|évalue|vérifie|check|juge) (mon portefeuille|mes placements|mes positions|mes investissements|tout ce que j'ai)
+(comment|où) (va mon portefeuille|se porte mon portefeuille|en est mon portefeuille|en sont mes placements|j'en suis)
+mon portefeuille (est-il bon|est comment|il est bien|tient la route|est solide)
+# m:gain
+(combien|combien est-ce que) (j'ai gagné|j'ai perdu|je gagne|je perds|j'ai fait de bénéfice) (|au total|en tout|depuis le début|pour l'instant|jusqu'ici|avec la bourse)
+(quel est|quelle est|c'est quoi|donne-moi|montre-moi|) (mon gain|mon bénéfice|ma plus-value|ma performance|mon résultat|mes profits|ma perte totale|mon rendement) (|total|globale|actuel|depuis le début|en bourse|depuis mon premier achat)
+(suis-je|je suis|est-ce que je suis) (en gain|en perte|gagnant|perdant|rentable|en positif|en négatif|dans le vert|dans le rouge) (|ou pas|en ce moment|au total)
+(ça|la bourse|mon portefeuille|tout ça) m'a (rapporté|fait gagner|coûté|fait perdre) combien
+# m:valeur
+(combien|ça) (vaut|vaut combien|pèse) (mon portefeuille|tout mon portefeuille|l'ensemble de mes actions|tout ce que j'ai) (|aujourd'hui|maintenant|en dirhams)
+(quelle est|donne-moi|c'est quoi|) (la valeur|le montant|la valeur totale|le total) (de mon portefeuille|de mes actions|de mes placements|de mes positions)
+(combien d'argent|combien) (j'ai|il y a) (en bourse|en actions|dans mon portefeuille|sur mon portefeuille|en tout) (|aujourd'hui|en ce moment)
+(si je vends tout|si je liquide tout|en vendant tout) (je récupère|j'obtiens|j'ai|ça fait) combien
+(combien|quelle somme) (j'ai investi|j'ai mis|j'ai placé) (en bourse|au total|en tout|depuis le début)
+# m:meilleure
+(quelle est|quelles sont|montre-moi|c'est quoi|) (ma meilleure|mes meilleures|ma plus belle|mes plus belles) (action|actions|position|positions|performance|réussite|ligne)
+(laquelle|quelle action|quelle position|laquelle de mes actions) (me rapporte|m'a rapporté|gagne|a gagné|monte|a monté|marche|performe) (le plus|le mieux)
+(quelles actions|lesquelles) (sont gagnantes|sont en gain|sont en hausse|me font gagner) (|chez moi|dans mon portefeuille)
+(mes|mon) (actions gagnantes|gagnants|plus gros gain|plus gros gains|top)
+# m:pire
+(quelle est|quelles sont|montre-moi|c'est quoi|) (ma pire|mes pires|ma plus mauvaise|mes plus mauvaises|ma plus grosse) (action|actions|position|positions|perte|ligne)
+(laquelle|quelle action|quelle position|laquelle de mes actions) (me coûte|perd|a perdu|baisse|a baissé|me fait perdre) (le plus|le plus d'argent)
+(quelles actions|lesquelles) (sont perdantes|sont en perte|sont en baisse|me font perdre de l'argent) (|chez moi|dans mon portefeuille)
+(mes|mon) (actions perdantes|perdants|plus grosses pertes|boulets|flop)
+(où|sur quoi) (je perds|est-ce que je perds) (|le plus|de l'argent)
+# m:risque
+(quel est|donne-moi|calcule|évalue|mesure|c'est quoi|) (mon risque|mon niveau de risque|le risque de mon portefeuille|la var de mon portefeuille|ma var|ma volatilité|la volatilité de mon portefeuille|le bêta de mon portefeuille)
+(mon portefeuille est|c'est|est-ce que mon portefeuille est) (|très|trop) (risqué|dangereux|volatil|stable|prudent)
+(combien|quelle somme) (je peux perdre|je risque de perdre|je risque) (|au pire|en un jour|demain|en une journée|en une séance|au maximum)
+(quels sont|liste|montre) mes (|plus gros|principaux) risques
+(est-ce que je prends|je prends) (trop de|beaucoup de|assez de) risques
+# m:diversification
+(est-ce que je suis|suis-je|je suis) (|assez|bien|trop|trop peu) (diversifié|concentré)
+(mon portefeuille est-il|est-ce que mon portefeuille est) (|assez|bien|trop) (diversifié|concentré|équilibré)
+(j'ai|est-ce que j'ai) (assez|trop peu|trop|combien) (d'actions différentes|de sociétés|de lignes|de sociétés différentes)
+(quel est|donne-moi|montre) (le poids|la part|le pourcentage) (de chaque action|de mes actions|de mes positions|de chaque société) (|dans mon portefeuille|chez moi)
+(quelle action|quelle position|laquelle) (pèse|prend|représente) (le plus|trop|le plus lourd|la plus grande part) (|dans mon portefeuille|chez moi)
+(ma|la) (répartition|diversification|concentration) (de mon portefeuille|par action|entre mes actions)
+(une seule action|une société) (pèse|prend) trop (lourd|de place) dans mon portefeuille
+# m:secteurs
+(quelle est|donne-moi|montre|) (ma répartition|mon exposition|la répartition de mon portefeuille) (par secteur|sectorielle|par domaine)
+(dans quels|quels) (secteurs|domaines) (je suis investi|sont mes actions|j'ai|me manquent|il me manque|est-ce que j'ai)
+(j'ai|est-ce que j'ai|je suis) (trop|trop investi|trop exposé) (de banques|dans l'immobilier|dans les mines|aux banques|dans un seul secteur|à la technologie|dans la santé)
+(quel|quel est mon) secteur (pèse le plus|principal|dominant|le plus important) (|chez moi|dans mon portefeuille)
+# m:dividendes
+(combien|combien de dividendes) (j'ai touché de dividendes|j'ai reçu de dividendes|j'ai touchés|m'ont été versés|j'ai encaissés)
+(quels sont|donne-moi|montre|combien font|total de|) mes dividendes (|reçus|encaissés|de l'année|au total|jusqu'ici)
+(quelles actions|lesquelles de mes actions) (me versent|m'ont versé|me donnent) (un dividende|des dividendes)
+(quel est le|le) rendement (en dividendes|du dividende) de mon portefeuille
+# m:frais
+(combien|combien est-ce que) (j'ai payé de frais|je paie de frais|m'ont coûté les frais|j'ai dépensé en frais|j'ai laissé en commissions)
+(quels sont|donne-moi|montre|total de|combien font|) mes (frais|commissions|frais de courtage) (|payés|au total|depuis le début)
+(est-ce que je paie|je paie|j'ai payé) trop (de frais|de commissions|cher en frais)
+(est-ce que je fais|je fais) trop (d'ordres|d'opérations|d'allers-retours|de transactions)
+# m:indice
+(est-ce que je|je) (bats|fais mieux que|dépasse|suis au-dessus de) (le masi|l'indice|le marché|le s&p 500|la bourse) (|ou pas)
+(compare|comparaison de|compare-moi) (mon portefeuille|ma performance|mes résultats) (au|avec le|face au) (masi|marché|s&p 500|nasdaq)
+(quel est|d'où vient|explique) mon (écart|retard|avance) (avec|sur|face à) (l'indice|le masi|le marché)
+(si j'avais|et si j'avais) (acheté l'indice|tout mis dans l'indice|suivi le masi|mis le même argent dans le masi)
+(l'indice|le masi|le marché) (a fait mieux que moi|fait mieux que moi|me bat)
+# m:semaine
+(comment s'est passée|résume|bilan de|raconte-moi) (ma semaine|la semaine|cette semaine) (|en bourse)
+(combien|qu'est-ce que) (j'ai gagné|j'ai perdu|j'ai fait) (cette semaine|en une semaine|ces derniers jours|sur 7 jours|depuis lundi)
+(quoi de neuf|qu'est-ce qui a bougé|qu'est-ce qui a changé) (|dans mon portefeuille|chez moi) (cette semaine|ces derniers jours|récemment)
+(ma|mon) (performance|gain|perte|résultat) (de la semaine|cette semaine|sur 7 jours|des derniers jours)
+# m:mois
+(performance|évolution|variation|tendance) de mes (actions|positions) (sur un mois|sur un an|ce mois-ci|depuis un mois|depuis un an|cette année)
+(comment ont évolué|comment évoluent|qu'ont fait) mes (actions|positions) (ce mois-ci|en un an|depuis un mois|depuis un an|sur l'année)
+(combien|de combien) (ont pris|ont monté|ont baissé) mes actions (ce mois-ci|en un mois|en un an|cette année)
+# m:scenario
+(et si|que se passe-t-il si|imagine que|simule que|je perds combien si|qu'est-ce qui arrive si) (le marché|la bourse|le masi|tout|toutes mes actions|mon portefeuille|societex) (baisse|chute|perd|perdait|s'écroule|plonge|recule|monte|gagne|grimpe) de 20 %
+(simule|teste|calcule) (une baisse|une chute|une hausse|un krach|une crise) (|de 10 %|de 30 %|sur mon portefeuille|de la bourse)
+(mon portefeuille|est-ce que mon portefeuille) (résiste|résisterait|tiendrait|survivrait) (à une crise|à un krach|à une chute de 30 %)
+(je gagne|je perds) combien si (tout|le marché|societex) (monte|baisse|chute|augmente) de 10 %
+# m:essai
+(et si|que se passe-t-il si|ça donne quoi si|ça donnerait quoi si|simule que) (j'achète|j'achetais|je prends|j'ajoute|je vends|je vendais) 10 (actions|titres|) societex
+(simule|teste|essaie|montre l'effet de) (l'achat|un achat|la vente|une vente) de 5 (actions|titres|) societex
+(quel poids|quel risque|quel effet) (si j'achète|si j'ajoute|si je vends) 12 (actions|) societex
+# m:societe
+(parle-moi de|présente|présente-moi|infos sur|des infos sur|donne-moi les chiffres de|analyse|fiche de|dis-moi tout sur|détails sur|en savoir plus sur|que sais-tu de) (societex|l'action societex|la société societex)
+(quel est|donne-moi|c'est quoi|) (le cours|le prix|la performance|la volatilité|le dividende|le secteur|le rendement|la capitalisation) (de|de l'action) societex (|aujourd'hui|sur un an|actuellement)
+(comment va|comment se porte|que fait|que vaut|combien vaut) (societex|l'action societex)
+(combien j'ai de|combien je possède de|quelle est ma position sur|quel est mon gain sur|combien je gagne sur|combien je perds sur) (|actions) societex
+societex (|c'est quoi|ça va|chiffres|cours|infos)
+# m:operations
+(montre|affiche|liste|donne-moi|quelles sont|) (mes opérations|mes transactions|mes achats|mes ventes|mes ordres|mon historique|mes derniers achats|mes dernières opérations|mes derniers ordres) (|récents|passés|depuis le début)
+(qu'est-ce que|quand est-ce que) j'ai (acheté|vendu) (|récemment|en dernier|ce mois-ci|dernièrement)
+(quel est|c'était quoi|quand était) mon (premier|dernier) (achat|ordre)
+(combien d'opérations|combien d'ordres|combien d'achats) (j'ai faites|j'ai passés|j'ai faits)
+# m:prix
+(quel est|donne-moi|calcule|c'est quoi|) (mon prix moyen|mon prix de revient|mon prix d'achat|mon coût moyen|mon pru|mon prix d'achat moyen) (|par action|sur chaque action|sur mes actions|pour societex)
+(à quel prix|à combien) (j'ai acheté|j'ai payé|j'avais acheté) (mes actions|societex|chaque action|)
+(à partir de quel cours|à quel cours|à partir de quel prix) (je gagne|je suis gagnant|je rentre dans mes frais|je suis rentable|je récupère mon argent)
+(mon|quel est mon) (seuil de rentabilité|point mort)
+j'ai payé combien (en moyenne|par action|chaque action)
+# m:journal
+(relis|analyse|regarde|commente|montre) (mon journal|mes notes|mes raisons d'achat|mes raisons|ce que j'avais écrit)
+(mes raisons d'achat|mes raisons|mes décisions) (étaient-elles bonnes|tiennent encore|étaient bonnes|valent quoi|sont solides)
+(pourquoi j'ai acheté|pourquoi j'avais acheté|pour quelle raison j'ai acheté) (societex|cette action|ça)
+que (retenir de|apprendre de|dit) mon journal
+# m:ameliorer
+(comment|aide-moi à) (améliorer|optimiser|renforcer|corriger|mieux gérer|équilibrer|sécuriser) (mon portefeuille|mes placements|ma gestion|mes investissements|mes résultats)
+(donne-moi|j'ai besoin de|je veux|tu as|) (un conseil|des conseils|des recommandations|des idées|des pistes) (|pour mon portefeuille|pour progresser|pour mieux investir|pour gérer mon portefeuille)
+(quelles erreurs je fais|quelles sont mes erreurs|qu'est-ce que je fais mal|qu'est-ce qui cloche|quels sont mes défauts|quels sont mes points faibles) (|en bourse|dans ma gestion|dans mon portefeuille)
+(que faut-il|que dois-je|qu'est-ce que je dois|que devrais-je) (changer|améliorer|corriger|faire) (|dans mon portefeuille|pour progresser|maintenant)
+(comment|aide-moi à) (réduire|diminuer|baisser|limiter) (mon risque|le risque de mon portefeuille|mes risques|ma volatilité)
+(que me conseilles-tu|que me recommandes-tu|tu me conseilles quoi|que ferais-tu à ma place|que faire maintenant)
+# m:acheter
+(quelle action|quelles actions|quoi|quel titre) (acheter|choisir|prendre|dois-je acheter|je dois acheter|tu me conseilles|est intéressante) (|maintenant|en ce moment|aujourd'hui|cette semaine)
+(dois-je|est-ce que je dois|faut-il|je devrais|est-ce une bonne idée de|est-ce le moment de) (acheter|renforcer|prendre) (societex|cette action|des banques|plus de societex) (|maintenant|ou pas)
+(dans quoi|sur quoi|où) (investir|miser|placer mon argent|mettre mon argent|je dois investir) (|maintenant|en ce moment|en 2027)
+(donne-moi|propose-moi|conseille-moi|recommande-moi|cite-moi) (une action|des actions|une bonne action|une action à acheter|la meilleure action|un bon plan)
+(j'ai|avec) 5000 dirhams (j'achète quoi|que faire|à investir|à placer|je prends quoi|dans quoi investir)
+societex (est une bonne action|c'est un bon achat|ça vaut le coup|c'est le moment d'acheter|j'achète ou pas)
+# m:vendre
+(dois-je|est-ce que je dois|faut-il|je devrais|est-ce le moment de|c'est le moment de) (vendre|couper|sortir de|alléger|solder|me séparer de) (societex|mes actions|cette action|ma position|cette position|tout) (|maintenant|ou pas|ou garder)
+(je vends|je garde|vendre) ou (je garde|je vends|garder|attendre) (|societex|cette action)
+quand (vendre|dois-je vendre|faut-il vendre) (societex|mes actions|cette action|)
+(je perds sur|je suis en perte sur|je gagne sur) societex (je vends|que faire|je fais quoi|comment réfléchir à la suite)
+(prendre|je prends|faut-il prendre) mes (bénéfices|gains|profits) (|maintenant|sur societex)
+# m:prevision
+(est-ce que|) (la bourse|le marché|le masi|societex|le cours|mon portefeuille) va (monter|baisser|remonter|chuter|s'effondrer|exploser) (|demain|cette année|bientôt|la semaine prochaine|en 2027)
+(prédis|prévois|devine|donne-moi une prévision pour|estime) (le cours|le masi|la bourse|societex|le marché|l'avenir) (|demain|dans un mois|l'année prochaine)
+(quel sera|où sera|combien vaudra) (le cours de societex|le masi|le marché|mon portefeuille|societex) (dans un mois|dans 5 ans|demain|l'année prochaine|à la fin de l'année)
+(quel est|donne-moi|) (l'objectif de cours|ta prévision|ton objectif|le potentiel) (de|pour|sur) (societex|la bourse|le masi)
+(tu crois|tu penses) que (ça|la bourse|societex) va (monter|baisser|remonter|chuter)
+# m:actualite
+(quelles sont|donne-moi|tu as|y a-t-il|) (les nouvelles|les dernières nouvelles|des news|l'actualité|les infos|les dernières infos) (|du marché|de la bourse|sur societex|de societex|du jour|économiques)
+pourquoi (societex|le masi|la bourse|le marché|cette action) (monte|baisse|chute|a monté|a baissé|a chuté|bouge) (|aujourd'hui|hier|autant|cette semaine|comme ça)
+(que se passe-t-il|qu'est-ce qui se passe|qu'est-ce qui s'est passé) (à la bourse|en bourse|avec societex|sur les marchés|hier|aujourd'hui en bourse)
+# m:stress
+(j'ai peur|je stresse|je panique|je flippe|je suis angoissé|je suis inquiet|je m'inquiète) (|de tout perdre|pour mon argent|à cause de mes pertes|à cause de la bourse|pour mes placements)
+(j'ai tout perdu|j'ai perdu toutes mes économies|j'ai perdu énormément d'argent|je perds tout) (|je ne sais pas quoi faire|c'est la catastrophe|aide-moi|je suis mal)
+(je ne dors plus|je dors mal|je n'en peux plus|je regrette tout|je me sens nul|je suis dégoûté) (|à cause de la bourse|à cause de mes actions|avec ces pertes)
+# m:emprunt
+(je peux|puis-je|est-ce que je peux|je veux|je pense) (emprunter|prendre un crédit|faire un crédit|faire un prêt|m'endetter) pour (investir|acheter des actions|la bourse|acheter plus|acheter societex)
+(je mets|je peux mettre|j'investis|investir|placer) (l'argent de mon loyer|l'argent du loyer|l'argent de mes études|toutes mes économies|tout mon argent|toute mon épargne|l'argent de mes parents) (|en bourse|en actions|dans une action)
+(j'aurai besoin|j'ai besoin) de cet argent (bientôt|dans six mois|l'année prochaine) (je l'investis|je peux l'investir|je le place)
+# m:apprendre
+(apprends-moi|explique-moi|enseigne-moi|montre-moi|je veux apprendre|j'aimerais apprendre) (la bourse|à investir|les bases|la finance|la gestion de portefeuille|le trading|comment investir)
+(je débute|je suis débutant|je commence|je suis nouveau|je n'y connais rien) (|en bourse|par où commencer|je commence par quoi|que dois-je savoir)
+(par où|par quoi|comment) (commencer|débuter|bien débuter) (|en bourse|quand on ne connaît rien|pour investir)
+(je veux|donne-moi|tu as|propose-moi) (une formation|un cours|un programme|un parcours|des leçons|la prochaine leçon|une leçon)
+# m:aide
+(que|qu'est-ce que tu) (sais-tu faire|peux-tu faire|sais faire|peux faire) (|pour moi|exactement)
+(quelles questions|qu'est-ce que|quoi) (je peux te demander|je peux te poser|te demander|puis-je te poser)
+(tu sers à quoi|à quoi tu sers|comment t'utiliser|comment ça marche ici|tes fonctions|liste des commandes|tu réponds à quoi|besoin d'aide|aide-moi|help|menu)
+# m:qui
+(qui es-tu|tu es qui|t'es qui|tu es quoi|c'est quoi ton nom|comment tu t'appelles|qui t'a créé|qui t'a fait)
+(tu es|t'es|es-tu) (une ia|un robot|un humain|chatgpt|claude|une vraie personne|intelligent|fiable)
+(comment|par qui) tu (as été entraîné|as été créé|fonctionnes|marches|réfléchis)
+(mes données|mes infos|mes informations) (sont en sécurité|sont privées|partent où|vont où|sont envoyées|sont enregistrées)
+# m:salut
+(salut|bonjour|bonsoir|coucou|hello|hey|salam|yo|hi|re|wesh|salam alaykoum) (|toi|à toi|ça va|l'assistant|comment vas-tu)
+(ça va|comment ça va|comment vas-tu|bonne journée|bonne soirée|au revoir|à bientôt|bye)
+# m:merci
+(merci|thanks|super|parfait|génial|ok|top|cool|nickel|bravo|d'accord|très bien|compris|je comprends) (|merci|beaucoup|c'est clair|pour ton aide|à toi)
+# m:hors
+(donne-moi|je cherche|tu connais|trouve-moi) (une recette|un restaurant|un hôtel|un film|une chanson|un travail|un stage|une blague|un médecin|une adresse|un livre de cuisine)
+(quel|quelle) (temps fait-il|heure est-il|jour sommes-nous|est la capitale de l'espagne|film regarder|voiture acheter|téléphone choisir|est ton âge|musique écouter)
+(écris|écris-moi|rédige|traduis|corrige) (un poème|une lettre|un mail|cette phrase|ce texte|une histoire|mon cv|un discours)
+(qui a gagné|qui va gagner|à quelle heure est) (le match|la coupe du monde|l'élection|le tournoi)
+(comment) (cuisiner|réparer ma voiture|perdre du poids|faire du sport|apprendre l'anglais|dormir mieux|avoir un visa|trouver un appartement)
+(j'ai mal à la tête|je suis malade|je m'ennuie|raconte une blague|raconte-moi une histoire|parle-moi du foot|combien font 7 fois 8|résous cette équation|programme en python)
+(acheter|vendre|prix de|que penses-tu de) (du bitcoin|une maison|une voiture|l'ethereum|des cryptos|un iphone|de l'or|un appartement)

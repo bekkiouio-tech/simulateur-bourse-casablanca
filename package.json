@@ -1,0 +1,16 @@
+{
+  "name": "simulateur-bourse-casablanca",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Simulateur de portefeuille et suivi d'actions, avec des données d'exemple inventées",
+  "scripts": {
+    "build": "node build.js",
+    "start": "node build.js && node scripts/serveur.js",
+    "test": "node --test",
+    "donnees": "node scripts/donnees-exemple.js",
+    "entrainer": "node ia/entrainer.js"
+  },
+  "engines": {
+    "node": ">=20"
+  }
+}

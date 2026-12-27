@@ -1,0 +1,794 @@
+{
+ "ARG": {
+  "ac": "Société inventée pour la démonstration (banques).",
+  "adr": "Casablanca (adresse fictive)",
+  "cac": "",
+  "cmp": "",
+  "int": "",
+  "web": "",
+  "dir": [
+   [
+    "Direction d’exemple",
+    "Direction générale"
+   ]
+  ],
+  "act": [
+   [
+    "Actionnaire principal (exemple)",
+    "31/12/2025",
+    45
+   ],
+   [
+    "Investisseurs (exemple)",
+    "31/12/2025",
+    25
+   ],
+   [
+    "Flottant",
+    "31/12/2025",
+    30
+   ]
+  ],
+  "pub": [],
+  "av": []
+ },
+ "SIR": {
+  "ac": "Société inventée pour la démonstration (banques).",
+  "adr": "Casablanca (adresse fictive)",
+  "cac": "",
+  "cmp": "",
+  "int": "",
+  "web": "",
+  "dir": [
+   [
+    "Direction d’exemple",
+    "Direction générale"
+   ]
+  ],
+  "act": [
+   [
+    "Actionnaire principal (exemple)",
+    "31/12/2025",
+    45
+   ],
+   [
+    "Investisseurs (exemple)",
+    "31/12/2025",
+    25
+   ],
+   [
+    "Flottant",
+    "31/12/2025",
+    30
+   ]
+  ],
+  "pub": [],
+  "av": []
+ },
+ "CRD": {
+  "ac": "Société inventée pour la démonstration (banques).",
+  "adr": "Casablanca (adresse fictive)",
+  "cac": "",
+  "cmp": "",
+  "int": "",
+  "web": "",
+  "dir": [
+   [
+    "Direction d’exemple",
+    "Direction générale"
+   ]
+  ],
+  "act": [
+   [
+    "Actionnaire principal (exemple)",
+    "31/12/2025",
+    45
+   ],
+   [
+    "Investisseurs (exemple)",
+    "31/12/2025",
+    25
+   ],
+   [
+    "Flottant",
+    "31/12/2025",
+    30
+   ]
+  ],
+  "pub": [],
+  "av": []
+ },
+ "TEL": {
+  "ac": "Société inventée pour la démonstration (télécommunications).",
+  "adr": "Casablanca (adresse fictive)",
+  "cac": "",
+  "cmp": "",
+  "int": "",
+  "web": "",
+  "dir": [
+   [
+    "Direction d’exemple",
+    "Direction générale"
+   ]
+  ],
+  "act": [
+   [
+    "Actionnaire principal (exemple)",
+    "31/12/2025",
+    45
+   ],
+   [
+    "Investisseurs (exemple)",
+    "31/12/2025",
+    25
+   ],
+   [
+    "Flottant",
+    "31/12/2025",
+    30
+   ]
+  ],
+  "pub": [],
+  "av": []
+ },
+ "CIM": {
+  "ac": "Société inventée pour la démonstration (matériaux).",
+  "adr": "Casablanca (adresse fictive)",
+  "cac": "",
+  "cmp": "",
+  "int": "",
+  "web": "",
+  "dir": [
+   [
+    "Direction d’exemple",
+    "Direction générale"
+   ]
+  ],
+  "act": [
+   [
+    "Actionnaire principal (exemple)",
+    "31/12/2025",
+    45
+   ],
+   [
+    "Investisseurs (exemple)",
+    "31/12/2025",
+    25
+   ],
+   [
+    "Flottant",
+    "31/12/2025",
+    30
+   ]
+  ],
+  "pub": [],
+  "av": []
+ },
+ "OUR": {
+  "ac": "Société inventée pour la démonstration (mines).",
+  "adr": "Casablanca (adresse fictive)",
+  "cac": "",
+  "cmp": "",
+  "int": "",
+  "web": "",
+  "dir": [
+   [
+    "Direction d’exemple",
+    "Direction générale"
+   ]
+  ],
+  "act": [
+   [
+    "Actionnaire principal (exemple)",
+    "31/12/2025",
+    45
+   ],
+   [
+    "Investisseurs (exemple)",
+    "31/12/2025",
+    25
+   ],
+   [
+    "Flottant",
+    "31/12/2025",
+    30
+   ]
+  ],
+  "pub": [],
+  "av": []
+ },
+ "ZAG": {
+  "ac": "Société inventée pour la démonstration (mines).",
+  "adr": "Casablanca (adresse fictive)",
+  "cac": "",
+  "cmp": "",
+  "int": "",
+  "web": "",
+  "dir": [
+   [
+    "Direction d’exemple",
+    "Direction générale"
+   ]
+  ],
+  "act": [
+   [
+    "Actionnaire principal (exemple)",
+    "31/12/2025",
+    45
+   ],
+   [
+    "Investisseurs (exemple)",
+    "31/12/2025",
+    25
+   ],
+   [
+    "Flottant",
+    "31/12/2025",
+    30
+   ]
+  ],
+  "pub": [],
+  "av": []
+ },
+ "PRT": {
+  "ac": "Société inventée pour la démonstration (transport).",
+  "adr": "Casablanca (adresse fictive)",
+  "cac": "",
+  "cmp": "",
+  "int": "",
+  "web": "",
+  "dir": [
+   [
+    "Direction d’exemple",
+    "Direction générale"
+   ]
+  ],
+  "act": [
+   [
+    "Actionnaire principal (exemple)",
+    "31/12/2025",
+    45
+   ],
+   [
+    "Investisseurs (exemple)",
+    "31/12/2025",
+    25
+   ],
+   [
+    "Flottant",
+    "31/12/2025",
+    30
+   ]
+  ],
+  "pub": [],
+  "av": []
+ },
+ "SUC": {
+  "ac": "Société inventée pour la démonstration (agroalimentaire).",
+  "adr": "Casablanca (adresse fictive)",
+  "cac": "",
+  "cmp": "",
+  "int": "",
+  "web": "",
+  "dir": [
+   [
+    "Direction d’exemple",
+    "Direction générale"
+   ]
+  ],
+  "act": [
+   [
+    "Actionnaire principal (exemple)",
+    "31/12/2025",
+    45
+   ],
+   [
+    "Investisseurs (exemple)",
+    "31/12/2025",
+    25
+   ],
+   [
+    "Flottant",
+    "31/12/2025",
+    30
+   ]
+  ],
+  "pub": [],
+  "av": []
+ },
+ "HUI": {
+  "ac": "Société inventée pour la démonstration (agroalimentaire).",
+  "adr": "Casablanca (adresse fictive)",
+  "cac": "",
+  "cmp": "",
+  "int": "",
+  "web": "",
+  "dir": [
+   [
+    "Direction d’exemple",
+    "Direction générale"
+   ]
+  ],
+  "act": [
+   [
+    "Actionnaire principal (exemple)",
+    "31/12/2025",
+    45
+   ],
+   [
+    "Investisseurs (exemple)",
+    "31/12/2025",
+    25
+   ],
+   [
+    "Flottant",
+    "31/12/2025",
+    30
+   ]
+  ],
+  "pub": [],
+  "av": []
+ },
+ "LAI": {
+  "ac": "Société inventée pour la démonstration (agroalimentaire).",
+  "adr": "Casablanca (adresse fictive)",
+  "cac": "",
+  "cmp": "",
+  "int": "",
+  "web": "",
+  "dir": [
+   [
+    "Direction d’exemple",
+    "Direction générale"
+   ]
+  ],
+  "act": [
+   [
+    "Actionnaire principal (exemple)",
+    "31/12/2025",
+    45
+   ],
+   [
+    "Investisseurs (exemple)",
+    "31/12/2025",
+    25
+   ],
+   [
+    "Flottant",
+    "31/12/2025",
+    30
+   ]
+  ],
+  "pub": [],
+  "av": []
+ },
+ "CLN": {
+  "ac": "Société inventée pour la démonstration (santé).",
+  "adr": "Casablanca (adresse fictive)",
+  "cac": "",
+  "cmp": "",
+  "int": "",
+  "web": "",
+  "dir": [
+   [
+    "Direction d’exemple",
+    "Direction générale"
+   ]
+  ],
+  "act": [
+   [
+    "Actionnaire principal (exemple)",
+    "31/12/2025",
+    45
+   ],
+   [
+    "Investisseurs (exemple)",
+    "31/12/2025",
+    25
+   ],
+   [
+    "Flottant",
+    "31/12/2025",
+    30
+   ]
+  ],
+  "pub": [],
+  "av": []
+ },
+ "PHA": {
+  "ac": "Société inventée pour la démonstration (santé).",
+  "adr": "Casablanca (adresse fictive)",
+  "cac": "",
+  "cmp": "",
+  "int": "",
+  "web": "",
+  "dir": [
+   [
+    "Direction d’exemple",
+    "Direction générale"
+   ]
+  ],
+  "act": [
+   [
+    "Actionnaire principal (exemple)",
+    "31/12/2025",
+    45
+   ],
+   [
+    "Investisseurs (exemple)",
+    "31/12/2025",
+    25
+   ],
+   [
+    "Flottant",
+    "31/12/2025",
+    30
+   ]
+  ],
+  "pub": [],
+  "av": []
+ },
+ "LOG": {
+  "ac": "Société inventée pour la démonstration (immobilier).",
+  "adr": "Casablanca (adresse fictive)",
+  "cac": "",
+  "cmp": "",
+  "int": "",
+  "web": "",
+  "dir": [
+   [
+    "Direction d’exemple",
+    "Direction générale"
+   ]
+  ],
+  "act": [
+   [
+    "Actionnaire principal (exemple)",
+    "31/12/2025",
+    45
+   ],
+   [
+    "Investisseurs (exemple)",
+    "31/12/2025",
+    25
+   ],
+   [
+    "Flottant",
+    "31/12/2025",
+    30
+   ]
+  ],
+  "pub": [],
+  "av": []
+ },
+ "RIA": {
+  "ac": "Société inventée pour la démonstration (immobilier).",
+  "adr": "Casablanca (adresse fictive)",
+  "cac": "",
+  "cmp": "",
+  "int": "",
+  "web": "",
+  "dir": [
+   [
+    "Direction d’exemple",
+    "Direction générale"
+   ]
+  ],
+  "act": [
+   [
+    "Actionnaire principal (exemple)",
+    "31/12/2025",
+    45
+   ],
+   [
+    "Investisseurs (exemple)",
+    "31/12/2025",
+    25
+   ],
+   [
+    "Flottant",
+    "31/12/2025",
+    30
+   ]
+  ],
+  "pub": [],
+  "av": []
+ },
+ "FON": {
+  "ac": "Société inventée pour la démonstration (immobilier).",
+  "adr": "Casablanca (adresse fictive)",
+  "cac": "",
+  "cmp": "",
+  "int": "",
+  "web": "",
+  "dir": [
+   [
+    "Direction d’exemple",
+    "Direction générale"
+   ]
+  ],
+  "act": [
+   [
+    "Actionnaire principal (exemple)",
+    "31/12/2025",
+    45
+   ],
+   [
+    "Investisseurs (exemple)",
+    "31/12/2025",
+    25
+   ],
+   [
+    "Flottant",
+    "31/12/2025",
+    30
+   ]
+  ],
+  "pub": [],
+  "av": []
+ },
+ "ELE": {
+  "ac": "Société inventée pour la démonstration (énergie).",
+  "adr": "Casablanca (adresse fictive)",
+  "cac": "",
+  "cmp": "",
+  "int": "",
+  "web": "",
+  "dir": [
+   [
+    "Direction d’exemple",
+    "Direction générale"
+   ]
+  ],
+  "act": [
+   [
+    "Actionnaire principal (exemple)",
+    "31/12/2025",
+    45
+   ],
+   [
+    "Investisseurs (exemple)",
+    "31/12/2025",
+    25
+   ],
+   [
+    "Flottant",
+    "31/12/2025",
+    30
+   ]
+  ],
+  "pub": [],
+  "av": []
+ },
+ "GAZ": {
+  "ac": "Société inventée pour la démonstration (énergie).",
+  "adr": "Casablanca (adresse fictive)",
+  "cac": "",
+  "cmp": "",
+  "int": "",
+  "web": "",
+  "dir": [
+   [
+    "Direction d’exemple",
+    "Direction générale"
+   ]
+  ],
+  "act": [
+   [
+    "Actionnaire principal (exemple)",
+    "31/12/2025",
+    45
+   ],
+   [
+    "Investisseurs (exemple)",
+    "31/12/2025",
+    25
+   ],
+   [
+    "Flottant",
+    "31/12/2025",
+    30
+   ]
+  ],
+  "pub": [],
+  "av": []
+ },
+ "ASS": {
+  "ac": "Société inventée pour la démonstration (assurances).",
+  "adr": "Casablanca (adresse fictive)",
+  "cac": "",
+  "cmp": "",
+  "int": "",
+  "web": "",
+  "dir": [
+   [
+    "Direction d’exemple",
+    "Direction générale"
+   ]
+  ],
+  "act": [
+   [
+    "Actionnaire principal (exemple)",
+    "31/12/2025",
+    45
+   ],
+   [
+    "Investisseurs (exemple)",
+    "31/12/2025",
+    25
+   ],
+   [
+    "Flottant",
+    "31/12/2025",
+    30
+   ]
+  ],
+  "pub": [],
+  "av": []
+ },
+ "SEC": {
+  "ac": "Société inventée pour la démonstration (assurances).",
+  "adr": "Casablanca (adresse fictive)",
+  "cac": "",
+  "cmp": "",
+  "int": "",
+  "web": "",
+  "dir": [
+   [
+    "Direction d’exemple",
+    "Direction générale"
+   ]
+  ],
+  "act": [
+   [
+    "Actionnaire principal (exemple)",
+    "31/12/2025",
+    45
+   ],
+   [
+    "Investisseurs (exemple)",
+    "31/12/2025",
+    25
+   ],
+   [
+    "Flottant",
+    "31/12/2025",
+    30
+   ]
+  ],
+  "pub": [],
+  "av": []
+ },
+ "DIG": {
+  "ac": "Société inventée pour la démonstration (technologie).",
+  "adr": "Casablanca (adresse fictive)",
+  "cac": "",
+  "cmp": "",
+  "int": "",
+  "web": "",
+  "dir": [
+   [
+    "Direction d’exemple",
+    "Direction générale"
+   ]
+  ],
+  "act": [
+   [
+    "Actionnaire principal (exemple)",
+    "31/12/2025",
+    45
+   ],
+   [
+    "Investisseurs (exemple)",
+    "31/12/2025",
+    25
+   ],
+   [
+    "Flottant",
+    "31/12/2025",
+    30
+   ]
+  ],
+  "pub": [],
+  "av": []
+ },
+ "MON": {
+  "ac": "Société inventée pour la démonstration (technologie).",
+  "adr": "Casablanca (adresse fictive)",
+  "cac": "",
+  "cmp": "",
+  "int": "",
+  "web": "",
+  "dir": [
+   [
+    "Direction d’exemple",
+    "Direction générale"
+   ]
+  ],
+  "act": [
+   [
+    "Actionnaire principal (exemple)",
+    "31/12/2025",
+    45
+   ],
+   [
+    "Investisseurs (exemple)",
+    "31/12/2025",
+    25
+   ],
+   [
+    "Flottant",
+    "31/12/2025",
+    30
+   ]
+  ],
+  "pub": [],
+  "av": []
+ },
+ "BTP": {
+  "ac": "Société inventée pour la démonstration (construction).",
+  "adr": "Casablanca (adresse fictive)",
+  "cac": "",
+  "cmp": "",
+  "int": "",
+  "web": "",
+  "dir": [
+   [
+    "Direction d’exemple",
+    "Direction générale"
+   ]
+  ],
+  "act": [
+   [
+    "Actionnaire principal (exemple)",
+    "31/12/2025",
+    45
+   ],
+   [
+    "Investisseurs (exemple)",
+    "31/12/2025",
+    25
+   ],
+   [
+    "Flottant",
+    "31/12/2025",
+    30
+   ]
+  ],
+  "pub": [],
+  "av": []
+ },
+ "MAG": {
+  "ac": "Société inventée pour la démonstration (distribution).",
+  "adr": "Casablanca (adresse fictive)",
+  "cac": "",
+  "cmp": "",
+  "int": "",
+  "web": "",
+  "dir": [
+   [
+    "Direction d’exemple",
+    "Direction générale"
+   ]
+  ],
+  "act": [
+   [
+    "Actionnaire principal (exemple)",
+    "31/12/2025",
+    45
+   ],
+   [
+    "Investisseurs (exemple)",
+    "31/12/2025",
+    25
+   ],
+   [
+    "Flottant",
+    "31/12/2025",
+    30
+   ]
+  ],
+  "pub": [],
+  "av": []
+ }
+}
