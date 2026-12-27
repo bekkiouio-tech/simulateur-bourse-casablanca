@@ -20,7 +20,7 @@ function marche({ prix, prixB, dividendes = '' } = {}) {
     `let ongletActif = 'real';
     ${CODE}
     return {
-      chargerDonnees, nouvellePartie, construireFutur, rejouerOrdres, mesurerRisque,
+      chargerDonnees, nouvellePartie, construireFutur, rejouerOrdres, mesurerRisque, pertesExtremes,
       convertirOperation, calculerPortefeuille, generateurNormal, echapper, montantSigne,
       get cours() { return cours; }, get jours() { return joursReels; },
       get n() { return nbReelles; }, get indice() { return indiceMarche; },
@@ -182,6 +182,35 @@ test('la VaR à 95 % est la perte dépassée 5 % des séances', () => {
   };
   const b = app.rejouerOrdres();
   proche(app.mesurerRisque(b).va, 0.05 * 10 * serie[299], 0.05);
+});
+
+test('l’expected shortfall est la moyenne des pires séances, VaR comprise', () => {
+  const { app } = marche();
+  // 100 séances : 6 pertes de 1 % à 6 %, le reste à zéro. La VaR est la 6e pire perte
+  const r = [...Array(94).fill(0), -0.03, -0.01, -0.06, -0.02, -0.05, -0.04];
+  proche(app.pertesExtremes(r).va, 0.01);
+  proche(app.pertesExtremes(r).es, 0.035); // (6 + 5 + 4 + 3 + 2 + 1) ÷ 6 = 3,5 %
+  // Sans aucune perte, les deux valent zéro
+  assert.deepEqual(app.pertesExtremes(Array(100).fill(0.01)), { va: 0, es: 0 });
+});
+
+test('l’expected shortfall voit les grosses pertes que la VaR ignore', () => {
+  // Sur 250 séances : 5 pertes de 10 % et 20 pertes de 5 %
+  let p = 100;
+  const serie = Array.from({ length: 300 }, (_, i) =>
+    i ? (p *= i % 50 === 0 ? 0.9 : i % 10 === 0 ? 0.95 : 1.007) : p,
+  );
+  const { app } = marche({ prix: (i) => serie[i] });
+  app.partie = {
+    ...app.nouvellePartie(280, 10000),
+    day: 299,
+    tx: [{ d: 280, s: 'A', t: 'AAA', q: 10, p: serie[280] }],
+  };
+  const k = app.mesurerRisque(app.rejouerOrdres()),
+    position = 10 * serie[299];
+  proche(k.va, 0.05 * position, 0.05);
+  // Les 13 pires séances : 5 à 10 % et 8 à 5 %, soit 90 ÷ 13 = 6,92 %
+  proche(k.es, ((5 * 0.1 + 8 * 0.05) / 13) * position, 0.05);
 });
 
 test('un texte venu de l’extérieur ne peut pas injecter de HTML', () => {

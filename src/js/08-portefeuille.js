@@ -459,6 +459,7 @@ function afficherPortefeuille() {
             ],
           ]),
       ['VaR 95 % sur 1 jour', formatEntier(k.va) + ' ' + symboleDevise],
+      ['Expected shortfall 95 % sur 1 jour', formatEntier(k.es) + ' ' + symboleDevise],
     );
   K.push(['Pire baisse', formatDecimal(Math.abs(k.dd) * 100) + ' %']);
   const ch0 = valeursTaux.length ? effetDuChange(r) : null;

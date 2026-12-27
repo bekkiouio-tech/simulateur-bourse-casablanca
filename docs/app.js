@@ -282,6 +282,15 @@ function rejouerOrdres() {
     v: valeurs[valeurs.length - 1],
   };
 }
+// Pires séances, en part du portefeuille : la VaR est le seuil des 5 % pires, l'expected shortfall la moyenne des pertes à partir de ce seuil
+function pertesExtremes(rendements) {
+  const tries = [...rendements].sort((x, y) => x - y),
+    seuil = Math.floor(tries.length * 0.05);
+  return {
+    va: Math.max(0, -tries[seuil]),
+    es: Math.max(0, -moyenne(tries.slice(0, seuil + 1))),
+  };
+}
 // Risque : ce qu'aurait vécu ton portefeuille d'aujourd'hui sur les 250 séances passées
 function mesurerRisque(b) {
   const titres = Object.keys(b.h),
@@ -316,7 +325,7 @@ function mesurerRisque(b) {
   if (rendements.length < 60) return { dd: pireBaisse, sh: sharpe, n: rendements.length, ko: true };
   const a = moyenne(rendements),
     c = moyenne(rendementsMarche),
-    z = [...rendements].sort((x, y) => x - y);
+    pertes = pertesExtremes(rendements);
   return {
     dd: pireBaisse,
     sh: sharpe,
@@ -327,7 +336,8 @@ function mesurerRisque(b) {
     be:
       moyenne(rendements.map((v, i) => (v - a) * (rendementsMarche[i] - c))) /
       moyenne(rendementsMarche.map((v) => (v - c) ** 2)),
-    va: Math.max(0, -z[Math.floor(rendements.length * 0.05)]) * b.v,
+    va: pertes.va * b.v,
+    es: pertes.es * b.v,
   };
 }
 
@@ -2459,6 +2469,7 @@ function afficherPortefeuille() {
             ],
           ]),
       ['VaR 95 % sur 1 jour', formatEntier(k.va) + ' ' + symboleDevise],
+      ['Expected shortfall 95 % sur 1 jour', formatEntier(k.es) + ' ' + symboleDevise],
     );
   K.push(['Pire baisse', formatDecimal(Math.abs(k.dd) * 100) + ' %']);
   const ch0 = valeursTaux.length ? effetDuChange(r) : null;
@@ -4172,6 +4183,13 @@ function afficherSimulation() {
         : 'Sur ces mêmes séances, ton portefeuille actuel aurait perdu au moins ce montant environ 1 jour sur 20.',
     ],
     [
+      'Expected shortfall 95 %',
+      k.ko ? '—' : formatEntier(k.es) + ' ' + symboleDevise,
+      k.ko
+        ? no
+        : 'Ta perte moyenne pendant ces pires jours, ceux où la VaR est atteinte ou dépassée.',
+    ],
+    [
       'Bêta',
       k.ko ? '—' : formatDecimal(k.be).replace('-', '−'),
       k.ko
@@ -5679,10 +5697,11 @@ function risquePositions(h, v) {
   }
   if (r.length < 30) return null;
   const a = moyenne(r),
-    z = [...r].sort((x, y) => x - y);
+    pertes = pertesExtremes(r);
   return {
     vol: Math.sqrt((r.reduce((x, q) => x + (q - a) ** 2, 0) / (r.length - 1)) * SEANCES_PAR_AN),
-    va: Math.max(0, -z[Math.floor(r.length * 0.05)]) * part,
+    va: pertes.va * part,
+    es: pertes.es * part,
     part: part / v,
     n: r.length,
   };
@@ -5743,6 +5762,7 @@ function faitsPortefeuille(w, plus = []) {
           ? {
               volatilite_annuelle_pct: enPourcent(k.vol),
               var_95_un_jour: Math.round(k.va),
+              expected_shortfall_95_un_jour: Math.round(k.es),
               part_du_portefeuille_mesuree_pct: enPourcent(k.part),
               seances: k.n,
             }
@@ -7330,6 +7350,7 @@ const REPONSES = {
       t: aLaLigne([
         `Sur les ${r.seances} dernières séances :`,
         `- **VaR à 95 % sur un jour : ${formatEntier(r.var_95_un_jour)} ${f.devise}** (${pourcent((r.var_95_un_jour / f.valeur) * 100)} du portefeuille). Environ 1 séance sur 20, la perte dépasse ce montant.`,
+        `- **Expected shortfall : ${formatEntier(r.expected_shortfall_95_un_jour)} ${f.devise}** (${pourcent((r.expected_shortfall_95_un_jour / f.valeur) * 100)} du portefeuille). C’est ta perte moyenne pendant ces pires séances.`,
         `- **Volatilité : ${pourcent(r.volatilite_annuelle_pct)} par an.**`,
         f.pire_baisse_pct !== undefined &&
           `- **Pire baisse depuis un plus haut :** ${pourcent(f.pire_baisse_pct)}.`,
@@ -7926,6 +7947,9 @@ const CHEZ_TOI = {
   var: (f) =>
     f.risque.var_95_un_jour &&
     `ta VaR à 95 % sur un jour est de ${formatEntier(f.risque.var_95_un_jour)} ${f.devise}, soit ${pourcent((f.risque.var_95_un_jour / f.valeur) * 100)} du portefeuille.`,
+  es: (f) =>
+    f.risque.expected_shortfall_95_un_jour &&
+    `pendant les 5 % pires séances, ta perte moyenne est de ${formatEntier(f.risque.expected_shortfall_95_un_jour)} ${f.devise}, contre une VaR de ${formatEntier(f.risque.var_95_un_jour)} ${f.devise}.`,
   drawdown: (f) =>
     f.pire_baisse_pct !== undefined && `ta pire baisse a été de ${pourcent(f.pire_baisse_pct)}.`,
   diversification: (f) =>

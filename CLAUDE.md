@@ -32,5 +32,4 @@ Le propriétaire est étudiant en finance et débute en programmation : répondr
 
 - Tester la lecture de photos sur de vrais écrans de banque, sans données personnelles.
 - Ajouter de vraies questions d'utilisateurs aux exemples de l'assistant.
-- Ajouter l'expected shortfall à côté de la VaR.
 - Compter les dividendes américains.

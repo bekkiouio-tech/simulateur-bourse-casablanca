@@ -69,10 +69,11 @@ function risquePositions(h, v) {
   }
   if (r.length < 30) return null;
   const a = moyenne(r),
-    z = [...r].sort((x, y) => x - y);
+    pertes = pertesExtremes(r);
   return {
     vol: Math.sqrt((r.reduce((x, q) => x + (q - a) ** 2, 0) / (r.length - 1)) * SEANCES_PAR_AN),
-    va: Math.max(0, -z[Math.floor(r.length * 0.05)]) * part,
+    va: pertes.va * part,
+    es: pertes.es * part,
     part: part / v,
     n: r.length,
   };
@@ -133,6 +134,7 @@ function faitsPortefeuille(w, plus = []) {
           ? {
               volatilite_annuelle_pct: enPourcent(k.vol),
               var_95_un_jour: Math.round(k.va),
+              expected_shortfall_95_un_jour: Math.round(k.es),
               part_du_portefeuille_mesuree_pct: enPourcent(k.part),
               seances: k.n,
             }

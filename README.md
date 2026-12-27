@@ -2,7 +2,7 @@
 
 Une app web pour suivre un portefeuille d'actions et s'entraîner à investir, à Casablanca et aux États-Unis.
 
-*English summary: a portfolio tracker and trading simulator written in plain JavaScript. It computes weighted average cost, net dividends, FX effect, benchmark comparison, volatility, beta and VaR. It reads broker screenshots in the browser with Tesseract, and answers questions with a small intent classifier trained from scratch. All companies and prices in this repository are fictional.*
+*English summary: a portfolio tracker and trading simulator written in plain JavaScript. It computes weighted average cost, net dividends, FX effect, benchmark comparison, volatility, beta, VaR and expected shortfall. It reads broker screenshots in the browser with Tesseract, and answers questions with a small intent classifier trained from scratch. All companies and prices in this repository are fictional.*
 
 ![Mon portefeuille, avec la comparaison à l'indice](captures/portefeuille.png)
 
@@ -49,6 +49,7 @@ Ouvre ensuite http://localhost:8080 et clique sur « Voir un exemple ».
 | Volatilité | écart-type des rendements sur 250 séances, ramené à l'année |
 | Bêta | covariance avec le marché ÷ variance du marché |
 | VaR à 95 % sur un jour | simulation historique : la perte dépassée environ 5 % des séances |
+| Expected shortfall à 95 % | moyenne des pertes pendant ces pires séances |
 | Rendement annualisé | taux qui annule la valeur actuelle de tous les versements (TRI) |
 | Futur simulé | bêta × marché + choc propre à la société, limité à ±10 % par séance |
 
@@ -86,7 +87,7 @@ Pour lire le code, commence par `src/js/08-portefeuille.js`, puis `03-simulation
 
 ## Limites connues
 
-- La VaR historique suppose que le futur ressemble au passé récent. Elle ne dit rien de la taille des pertes au-delà du seuil.
+- La VaR historique suppose que le futur ressemble au passé récent. L'expected shortfall complète la VaR en mesurant la perte moyenne au-delà du seuil, mais il repose sur 13 séances seulement.
 - Le futur simulé suit une loi normale : il sous-estime les krachs.
 - Les dividendes américains ne sont pas comptés.
 - L'assistant reconnaît un sujet, il ne discute pas librement. Il ne connaît pas l'actualité.

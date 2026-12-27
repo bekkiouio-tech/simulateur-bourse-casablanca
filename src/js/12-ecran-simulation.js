@@ -214,6 +214,13 @@ function afficherSimulation() {
         : 'Sur ces mêmes séances, ton portefeuille actuel aurait perdu au moins ce montant environ 1 jour sur 20.',
     ],
     [
+      'Expected shortfall 95 %',
+      k.ko ? '—' : formatEntier(k.es) + ' ' + symboleDevise,
+      k.ko
+        ? no
+        : 'Ta perte moyenne pendant ces pires jours, ceux où la VaR est atteinte ou dépassée.',
+    ],
+    [
       'Bêta',
       k.ko ? '—' : formatDecimal(k.be).replace('-', '−'),
       k.ko

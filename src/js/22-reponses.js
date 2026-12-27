@@ -160,6 +160,7 @@ const REPONSES = {
       t: aLaLigne([
         `Sur les ${r.seances} dernières séances :`,
         `- **VaR à 95 % sur un jour : ${formatEntier(r.var_95_un_jour)} ${f.devise}** (${pourcent((r.var_95_un_jour / f.valeur) * 100)} du portefeuille). Environ 1 séance sur 20, la perte dépasse ce montant.`,
+        `- **Expected shortfall : ${formatEntier(r.expected_shortfall_95_un_jour)} ${f.devise}** (${pourcent((r.expected_shortfall_95_un_jour / f.valeur) * 100)} du portefeuille). C’est ta perte moyenne pendant ces pires séances.`,
         `- **Volatilité : ${pourcent(r.volatilite_annuelle_pct)} par an.**`,
         f.pire_baisse_pct !== undefined &&
           `- **Pire baisse depuis un plus haut :** ${pourcent(f.pire_baisse_pct)}.`,
@@ -756,6 +757,9 @@ const CHEZ_TOI = {
   var: (f) =>
     f.risque.var_95_un_jour &&
     `ta VaR à 95 % sur un jour est de ${formatEntier(f.risque.var_95_un_jour)} ${f.devise}, soit ${pourcent((f.risque.var_95_un_jour / f.valeur) * 100)} du portefeuille.`,
+  es: (f) =>
+    f.risque.expected_shortfall_95_un_jour &&
+    `pendant les 5 % pires séances, ta perte moyenne est de ${formatEntier(f.risque.expected_shortfall_95_un_jour)} ${f.devise}, contre une VaR de ${formatEntier(f.risque.var_95_un_jour)} ${f.devise}.`,
   drawdown: (f) =>
     f.pire_baisse_pct !== undefined && `ta pire baisse a été de ${pourcent(f.pire_baisse_pct)}.`,
   diversification: (f) =>

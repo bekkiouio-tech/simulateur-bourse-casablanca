@@ -54,6 +54,15 @@ function rejouerOrdres() {
     v: valeurs[valeurs.length - 1],
   };
 }
+// Pires séances, en part du portefeuille : la VaR est le seuil des 5 % pires, l'expected shortfall la moyenne des pertes à partir de ce seuil
+function pertesExtremes(rendements) {
+  const tries = [...rendements].sort((x, y) => x - y),
+    seuil = Math.floor(tries.length * 0.05);
+  return {
+    va: Math.max(0, -tries[seuil]),
+    es: Math.max(0, -moyenne(tries.slice(0, seuil + 1))),
+  };
+}
 // Risque : ce qu'aurait vécu ton portefeuille d'aujourd'hui sur les 250 séances passées
 function mesurerRisque(b) {
   const titres = Object.keys(b.h),
@@ -88,7 +97,7 @@ function mesurerRisque(b) {
   if (rendements.length < 60) return { dd: pireBaisse, sh: sharpe, n: rendements.length, ko: true };
   const a = moyenne(rendements),
     c = moyenne(rendementsMarche),
-    z = [...rendements].sort((x, y) => x - y);
+    pertes = pertesExtremes(rendements);
   return {
     dd: pireBaisse,
     sh: sharpe,
@@ -99,6 +108,7 @@ function mesurerRisque(b) {
     be:
       moyenne(rendements.map((v, i) => (v - a) * (rendementsMarche[i] - c))) /
       moyenne(rendementsMarche.map((v) => (v - c) ** 2)),
-    va: Math.max(0, -z[Math.floor(rendements.length * 0.05)]) * b.v,
+    va: pertes.va * b.v,
+    es: pertes.es * b.v,
   };
 }

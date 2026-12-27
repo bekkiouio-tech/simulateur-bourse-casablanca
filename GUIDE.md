@@ -36,7 +36,10 @@ Pour chaque séance, elle fait dans l'ordre :
 - **Volatilité** : écart-type des rendements quotidiens × √250.
 - **Bêta** : covariance avec le marché ÷ variance du marché.
 - **VaR à 95 %** : on trie les 250 rendements du pire au meilleur et on lit celui qui se trouve à 5 %.
+- **Expected shortfall** : la moyenne des pires rendements, jusqu'à celui de la VaR compris. Il répond à « et ces jours-là, je perds combien en moyenne ? ». Exemple : 6 pires séances de −6 % à −1 % donnent une VaR de 1 % et un expected shortfall de 3,5 %. Un test vérifie ce cas.
 - **Ratio de Sharpe** : (rendement annuel − taux sans risque) ÷ volatilité.
+
+`pertesExtremes()` calcule la VaR et l'expected shortfall. Les écrans et l'assistant l'utilisent tous, pour suivre la même méthode.
 
 ## 4. Le futur simulé (`02-donnees.js`)
 
@@ -93,5 +96,5 @@ Quelques clés restent courtes, car elles se répètent dans les données sauveg
 ## Choix assumés
 
 - **Coût moyen pondéré** : un seul prix de revient par action, simple à suivre. Une autre méthode changerait la répartition entre gain réalisé et gain en cours, pas le gain total.
-- **VaR historique** : elle ne suppose pas de loi normale, mais ne connaît que les 250 dernières séances. L'étape suivante serait l'*expected shortfall*, la moyenne des pires cas.
+- **VaR historique** : elle ne suppose pas de loi normale, mais ne connaît que les 250 dernières séances. L'*expected shortfall* la complète avec la moyenne des pires cas, mais il ne repose que sur 13 séances.
 - **Pas de framework** : l'app tient dans une page et ne demande aucune installation. En contrepartie, les fichiers partagent leurs variables. Un projet plus gros demanderait de vrais modules.
